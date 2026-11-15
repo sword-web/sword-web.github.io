@@ -17,7 +17,7 @@ Los controladores de jobs se habilitan con la feature `jobs`:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["jobs"] }
+sword = { version = "0.6", features = ["jobs"] }
 ```
 
 Habilitando esta feature puedes usar el import `sword::jobs::*` como prelude, que expone los atributos `cron`, `repeated` y `once` junto con `Uuid` y `JobScheduler`.

@@ -16,7 +16,7 @@ To use validation in `SocketContext`, you must enable the `socketio-validator` f
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["socketio", "socketio-validator"] }
+sword = { version = "0.6", features = ["socketio", "socketio-validator"] }
 serde = { version = "x.y.z", features = ["derive"] }
 validator = { version = "x.y.z", features = ["derive"] }
 ```

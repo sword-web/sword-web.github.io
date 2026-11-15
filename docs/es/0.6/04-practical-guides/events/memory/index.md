@@ -17,7 +17,7 @@ Agrega la feature `events-memory` a la dependencia de Sword:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["events", "events-memory"] }
+sword = { version = "0.6", features = ["events", "events-memory"] }
 ```
 
 ## Configuración

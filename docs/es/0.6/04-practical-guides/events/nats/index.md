@@ -19,7 +19,7 @@ Agrega la feature `events-nats` a la dependencia de Sword:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["events", "events-nats"] }
+sword = { version = "0.6", features = ["events", "events-nats"] }
 ```
 
 Configura el servidor en la sección `[events.nats]`:

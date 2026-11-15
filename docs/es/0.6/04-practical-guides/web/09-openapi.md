@@ -12,7 +12,7 @@ Puedes servir archivos de especificación OpenAPI y montar Swagger UI con **cero
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["web", "web-swagger-ui"] }
+sword = { version = "0.6", features = ["web", "web-swagger-ui"] }
 ```
 
 ## Configuración

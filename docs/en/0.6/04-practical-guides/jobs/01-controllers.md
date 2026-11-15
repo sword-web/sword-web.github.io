@@ -17,7 +17,7 @@ Job controllers are enabled with the `jobs` feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["jobs"] }
+sword = { version = "0.6", features = ["jobs"] }
 ```
 
 Enabling this feature gives you the `sword::jobs::*` import as a prelude, which exposes the `cron`, `repeated`, and `once` attributes together with `Uuid` and `JobScheduler`.

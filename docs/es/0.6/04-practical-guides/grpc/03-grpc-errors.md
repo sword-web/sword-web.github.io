@@ -74,7 +74,7 @@ Habilita la feature `grpc-error-details`:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc", "grpc-error-details"] }
+sword = { version = "0.6", features = ["grpc", "grpc-error-details"] }
 ```
 
 `GrpcStatus` ofrece un constructor por código de estado (`GrpcStatus::InvalidArgument()`, `GrpcStatus::NotFound()`, ...) y builders encadenables para los detalles. Se convierte a `tonic::Status` con `.into()` o `.build()`:

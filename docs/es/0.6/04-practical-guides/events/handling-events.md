@@ -40,7 +40,7 @@ Para habilitar eventos, agrega la dependencia con las features requeridas, por e
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["events", "events-memory"] }
+sword = { version = "0.6", features = ["events", "events-memory"] }
 ```
 
 Una aplicación puede usar ambos transportes, pero cada handler solo puede usar uno. La feature `events` es obligatoria, y al menos una de las otras dos es necesaria.

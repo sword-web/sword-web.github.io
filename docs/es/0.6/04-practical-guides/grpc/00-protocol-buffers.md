@@ -135,7 +135,7 @@ Para compilar los `.proto` necesitas `tonic-prost-build` como dependencia de bui
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc"] }
+sword = { version = "0.6", features = ["grpc"] }
 tonic = "x.y.z"
 prost = "x.y.z"
 prost-types = "x.y.z"
@@ -209,7 +209,7 @@ Si se habilita la feature `grpc-reflection` debes generar el descriptor de refle
 
 ```toml [Cargo.toml]
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc", "grpc-reflection"] }
+sword = { version = "0.6", features = ["grpc", "grpc-reflection"] }
 ```
 
 ```rust [build.rs]

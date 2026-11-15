@@ -129,7 +129,7 @@ To compile the `.proto` files you need `tonic-prost-build` as a build dependency
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc"] }
+sword = { version = "0.6", features = ["grpc"] }
 tonic = "x.y.z"
 prost = "x.y.z"
 prost-types = "x.y.z"
@@ -203,7 +203,7 @@ If you enable the `grpc-reflection` feature, you must generate the reflection de
 
 ```toml [Cargo.toml]
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc", "grpc-reflection"] }
+sword = { version = "0.6", features = ["grpc", "grpc-reflection"] }
 ```
 
 ```rust [build.rs]

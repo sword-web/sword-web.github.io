@@ -32,7 +32,7 @@ Para utilizar este flujo en un proyecto Sword:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["hot-reload"] }
+sword = { version = "0.6", features = ["hot-reload"] }
 ```
 
 2. Instala 'dioxus-cli':

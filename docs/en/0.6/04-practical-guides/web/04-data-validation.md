@@ -16,7 +16,7 @@ To use validation based on the `validator` crate, add the dependencies and enabl
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["web", "web-validator"] }
+sword = { version = "0.6", features = ["web", "web-validator"] }
 serde = { version = "x.y.z", features = ["derive"] }
 validator = { version = "x.y.z", features = ["derive"] }
 ```

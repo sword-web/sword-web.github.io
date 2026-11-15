@@ -12,7 +12,7 @@ You can serve OpenAPI specification files and mount Swagger UI with **zero code*
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["web", "web-swagger-ui"] }
+sword = { version = "0.6", features = ["web", "web-swagger-ui"] }
 ```
 
 ## Configuration
