@@ -271,6 +271,10 @@ impl UserEventsHandler {
 }
 ```
 
+:::
+
+And finally the main.rs:
+
 ```rust [main.rs]
 mod shared;
 mod users;
@@ -288,5 +292,3 @@ async fn main() -> Result<(), Error> {
     app.run().await
 }
 ```
-
-:::
