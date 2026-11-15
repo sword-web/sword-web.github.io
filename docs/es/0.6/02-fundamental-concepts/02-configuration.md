@@ -122,7 +122,7 @@ Sword establece una configuración general compartida para cualquier tipo de apl
 | Key           | Tipo                | Default  | Descripción                                       |
 | ------------- | ------------------- | -------- | ------------------------------------------------- |
 | `name`        | `Option<String>`    | `None`   | Nombre de la aplicación                           |
-| `environment` | `Option<String>`    | `None`   | Nombre del entorno                                |
+| `environment` | `Option<String>`    | `None`   | Nombre del entorno, solo informativo              |
 | `diagnostics` | `miette \| tracing` | `miette` | Cómo reporta Sword los fallos de build y arranque |
 
 ::: details Ejemplo en formato TOML
@@ -135,6 +135,25 @@ diagnostics = "miette"
 ```
 
 :::
+
+## Selección del entorno
+
+El método `Application::builder()` elige el fichero de configuración según `SWORD_ENV`:
+
+| SWORD_ENV         | Fichero                   |
+| ----------------- | ------------------------- |
+| sin definir       | `config/config.toml`      |
+| dev / development | `config/config.dev.toml`  |
+| prod / production | `config/config.prod.toml` |
+| test / testing    | `config/config.test.toml` |
+
+```bash
+SWORD_ENV=prod cargo run
+```
+
+El fichero indicado es obligatorio: si no existe, el arranque falla. Un valor no reconocido también falla, con un diagnóstico que lista los aceptados.
+
+`Application::from_config_path` y `Application::from_config` no leen `SWORD_ENV`. En esos casos el fichero lo decide el código.
 
 ## Diagnósticos
 
@@ -184,7 +203,7 @@ max_connections = 50
 
 ```toml [Cargo.toml]
 [dependencies]
-sword = { version = "0.6.0" }
+sword = { version = "0.6" }
 serde = { version = "x.y.z", features = ["derive"] }
 ```
 

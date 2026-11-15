@@ -122,7 +122,7 @@ Sword defines a shared configuration for every application type.
 | Key           | Type                | Default  | Description                                  |
 | ------------- | ------------------- | -------- | -------------------------------------------- |
 | `name`        | `Option<String>`    | `None`   | Application name                             |
-| `environment` | `Option<String>`    | `None`   | Environment name                             |
+| `environment` | `Option<String>`    | `None`   | Environment name, informational only         |
 | `diagnostics` | `miette \| tracing` | `miette` | How Sword reports build and startup failures |
 
 ::: details TOML example
@@ -135,6 +135,25 @@ diagnostics = "miette"
 ```
 
 :::
+
+## Environment selection
+
+The `Application::builder()` method picks the configuration file from `SWORD_ENV`:
+
+| SWORD_ENV         | File                      |
+| ----------------- | ------------------------- |
+| unset             | `config/config.toml`      |
+| dev / development | `config/config.dev.toml`  |
+| prod / production | `config/config.prod.toml` |
+| test / testing    | `config/config.test.toml` |
+
+```bash
+SWORD_ENV=prod cargo run
+```
+
+The selected file is required: if it does not exist, startup fails. An unrecognized value also fails, with a diagnostic that lists the accepted ones.
+
+`Application::from_config_path` and `Application::from_config` do not read `SWORD_ENV`. In those cases the code decides the file.
 
 ## Diagnostics
 
@@ -184,7 +203,7 @@ max_connections = 50
 
 ```toml [Cargo.toml]
 [dependencies]
-sword = { version = "0.6.0" }
+sword = { version = "0.6" }
 serde = { version = "x.y.z", features = ["derive"] }
 ```
 
