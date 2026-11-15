@@ -18,25 +18,17 @@ keywords:
 
 # Introducción
 
-Sword es un framework estructurado y opinionado que permite construir aplicaciones del lado del servidor.
-
-Actualmente se encuentra en una etapa de desarrollo activo, por lo que algunas características pueden cambiar o eliminarse frecuentemente. Hasta alcanzar una versión estable esta documentación puede sufrir modificaciones.
+Sword es un framework estructurado y opinionado que permite construir aplicaciones del lado del servidor mediante diferentes transportes o protocolos. La idea es brindar una base de abstracción común para aplicaciones, es decir, proveer un sistema agnostico al transporte para construir aplicaciones escalables y bajo patrones de desarrollo unificados.
 
 ### Motivación
 
-La idea principal de Sword es establecer una estructura de desarrollo basada en módulos, al estilo de frameworks como Spring o NestJS. Además de proveer un conjunto de herramientas y utilidades comúnmente necesarias en este tipo de frameworks, como:
+Crear aplicaciones web escalables requiere organizar el código en capas bien definidas y mantener una separación clara de responsabilidades.
 
-- Manejo de configuración y variables de entorno vía `toml`
-- Formato estandarizado de respuestas HTTP en formato JSON
-- Middlewares esenciales incorporados por defecto (interceptores)
-- Inyección de dependencias (Construcción automática de componentes)
-- Manejo de errores sencillo e idiomático
-- Soporte para aplicaciones REST, gRPC, Eventos, Socket.IO y de tareas programadas (cron jobs)
+Axum, el framework web del equipo de `tokio`, ofrece un conjunto amplio de funcionalidades para desarrollar aplicaciones web, sin embargo, a medida que un proyecto crece, el código puede volverse complejo de mantener, y se vuelve habitual agregar elementos para extender o simplificar las funcionalidades de `axum`, lo que puede acabar en una base de código difícil de sostener. Este problema aplica para aplicaciones gRPC y otros transportes.
 
-### ¿A qué nos referimos con "estructurado/opinionado"?
+Por esto, Sword toma como base librerías del ecosistema de `tokio` para construir una estructura de desarrollo más organizada y modular, con el objetivo de facilitar la escalabilidad y mantenibilidad de tus aplicaciones del lado del servidor.
 
-Crear aplicaciones web escalables requiere organizar el código en capas bien definidas y mantener una clara separación de responsabilidades.
+### Alternativas
 
-Axum, el framework web del equipo de `tokio`, ofrece un conjunto amplio de funcionalidades para desarrollar aplicaciones web. A medida que un proyecto crece, el código puede volverse complejo de mantener, y es habitual agregar elementos para extender o simplificar las funcionalidades de `axum`, lo que puede acabar en una base de código difícil de sostener.
-
-Por esto, Sword toma como base librerías del ecosistema de `tokio` para construir una estructura de desarrollo más organizada y modular, con el objetivo de facilitar la escalabilidad y mantenibilidad de tus proyectos web en Rust.
+Sword no es la única opción existente en este ámbito, por esto se incluye una tabla de comparación entre alternativas similares.  
+Ver la [tabla de comparación](./comparison)

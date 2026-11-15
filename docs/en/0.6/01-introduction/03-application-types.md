@@ -18,7 +18,7 @@ The Web application type is enabled with the `web` feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["web"] }
+sword = { version = "0.6", features = ["web"] }
 ```
 
 You can build most of the patterns you would normally use in `axum`. To learn more about this application type, see _Practical Guides > Web_.
@@ -29,6 +29,7 @@ A web application can be extended with these features:
 
 - `web-multipart`: Enables support for `multipart/form-data` in HTTP controllers.
 - `web-validator`: Enables input data validation in web controllers with the `validator` crate.
+- `web-swagger-ui`: Enables Swagger UI to serve OpenAPI specifications.
 
 ## Socket.IO Application
 
@@ -36,7 +37,7 @@ The Socket.IO application type is enabled with the `socketio` feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["socketio"] }
+sword = { version = "0.6", features = ["socketio"] }
 ```
 
 You can build most of the patterns you would normally use in `socketioxide`.
@@ -65,7 +66,7 @@ The gRPC application type is enabled with the `grpc` feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc"] }
+sword = { version = "0.6", features = ["grpc"] }
 ```
 
 This application type lets you use most of the patterns you would normally use in `tonic`.
@@ -85,7 +86,7 @@ The `jobs` feature lets you declare controllers that run scheduled tasks with `c
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["jobs"] }
+sword = { version = "0.6", features = ["jobs"] }
 ```
 
 To learn more, see _Practical Guides > Jobs_.
@@ -96,7 +97,7 @@ An events application handles in-memory events and events from external sources 
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["events", "events-nats"] }
+sword = { version = "0.6", features = ["events", "events-nats"] }
 ```
 
 **Complements**

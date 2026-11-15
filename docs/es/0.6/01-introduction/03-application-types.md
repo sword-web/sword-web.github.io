@@ -18,7 +18,7 @@ El tipo de aplicación Web se construye habilitando la feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["web"] }
+sword = { version = "0.6", features = ["web"] }
 ```
 
 En este tipo de aplicación puedes desarrollar e implementar la gran mayoría de patrones comunes en `axum`. Para conocer más sobre este tipo de aplicación ve a _Guías Prácticas > Web_.
@@ -29,6 +29,7 @@ Una aplicación web puede ser complementada con estas features:
 
 - `web-multipart`: Habilita soporte para `multipart/form-data` en controladores HTTP.
 - `web-validator`: Habilita validación de datos de entrada en controladores web de la mano del crate `validator`.
+- `web-swagger-ui`: Habilita Swagger UI para servir especificaciones OpenAPI.
 
 ## Aplicación Socket.IO
 
@@ -36,7 +37,7 @@ El tipo de aplicación Socket.IO se construye usando la feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["socketio"] }
+sword = { version = "0.6", features = ["socketio"] }
 ```
 
 En este tipo de aplicación puedes desarrollar e implementar la gran mayoría de patrones comunes en `socketioxide`
@@ -65,7 +66,7 @@ El tipo de aplicación gRPC se construye usando la feature:
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["grpc"] }
+sword = { version = "0.6", features = ["grpc"] }
 ```
 
 Este tipo de aplicación permite aplicar la gran mayoría de patrones comunes en `tonic`.
@@ -86,7 +87,7 @@ La feature `jobs` permite declarar controladores que ejecutan tareas programadas
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["jobs"] }
+sword = { version = "0.6", features = ["jobs"] }
 ```
 
 Para conocer más, ve a _Guías Prácticas > Jobs_.
@@ -97,7 +98,7 @@ Una aplicación de eventos permite manejar eventos en memoria y de fuentes exter
 
 ```toml
 [dependencies]
-sword = { version = "0.6.0", features = ["events", "events-nats"] }
+sword = { version = "0.6", features = ["events", "events-nats"] }
 ```
 
 **Complementos**

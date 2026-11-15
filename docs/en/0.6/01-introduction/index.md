@@ -18,25 +18,17 @@ keywords:
 
 # Introduction
 
-Sword is a structured and opinionated framework for building server-side applications.
-
-It is currently under active development, so some features may change or be removed frequently. This documentation may undergo modifications until a stable version is reached.
+Sword is a structured and opinionated framework for building server-side applications through different transports or protocols. The idea is to provide a common abstraction layer for applications, that is, a transport-agnostic system for building scalable applications under unified development patterns.
 
 ### Motivation
 
-The main idea behind Sword is to provide a module-based development structure, similar to frameworks like Spring or NestJS. Besides providing the tools and utilities these frameworks usually need, Sword includes:
+Building scalable web applications requires organizing the code into well-defined layers and maintaining a clear separation of responsibilities.
 
-- Configuration and environment variable management via `toml`
-- Standardized JSON responses for HTTP
-- Essential built-in middleware (interceptors)
-- Dependency injection (automatic component construction)
-- Simple, idiomatic error handling
-- Support for REST, gRPC, events, Socket.IO, and scheduled jobs (cron jobs)
+Axum, the web framework from the `tokio` team, offers a broad set of features for web development. However, as a project grows, the code can become hard to maintain, and it becomes common to add pieces to extend or simplify Axum's features, which can end up in a codebase that is hard to sustain. This problem also applies to gRPC applications and other transports.
 
-### What does "structured/opinionated" mean?
+For this reason, Sword builds on libraries from the `tokio` ecosystem to provide a more organized and modular development structure, with the goal of making server-side applications easier to scale and maintain.
 
-Building scalable web applications requires organizing code into well-defined layers and maintaining a clear separation of concerns.
+### Alternatives
 
-Axum, the web framework from the `tokio` team, covers most web development needs. As a project grows, the code can become hard to maintain, and adding pieces to extend or simplify Axum's own features often leads to a codebase that is difficult to keep up.
-
-Sword uses libraries from the `tokio` ecosystem to build a more organized, modular structure. The goal is to make Rust web projects easier to scale and maintain.
+Sword is not the only option in this area, so a comparison table between similar alternatives is included.  
+See the [comparison table](./comparison)

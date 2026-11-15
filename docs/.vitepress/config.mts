@@ -18,6 +18,7 @@ const sidebarTree: PageNode[] = [
 		items: [
 			{ key: "intro", path: "introduction/" },
 			{ key: "getting-started", path: "introduction/getting-started" },
+			{ key: "comparison", path: "introduction/comparison" },
 			{
 				key: "application-types",
 				path: "introduction/application-types",
@@ -221,6 +222,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"intro": "What is Sword?",
 		"getting-started": "Getting Started",
 		"file-structure": "File Structure",
+		"comparison": "Comparison",
 
 		"fundamental-concepts": "Fundamentals",
 		"application-types": "Application Types",
@@ -280,6 +282,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"intro": "¿Qué es Sword?",
 		"getting-started": "Iniciando",
 		"file-structure": "Estructura de archivos",
+		"comparison": "Comparación",
 
 		"fundamental-concepts": "Fundamentos",
 		"application-types": "Tipos de aplicación",
