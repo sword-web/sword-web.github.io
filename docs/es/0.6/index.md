@@ -18,7 +18,7 @@ keywords:
 layout: home
 
 hero:
-  text: "Framework de Aplicaciones de Servidor"
+  text: "El Framework de Aplicaciones de Servidor en Rust"
   tagline: Progresivo, modular y opinionado
   image:
     light:
@@ -43,7 +43,7 @@ hero:
 
 - Asíncrono por defecto: construido sobre el ecosistema de Tokio.
 - Modular: módulos e inyección de dependencias forman parte del núcleo.
-- Controladores Web, Socket.IO y gRPC en un solo framework.
+- Controladores Web, Socket.IO, gRPC y Eventos en un solo framework.
 - Jobs programados: tareas de fondo cron, repetidas y de una sola ejecución.
 - Validación, manejo de errores estandarizado y configuración TOML integrados.
 
@@ -57,7 +57,8 @@ cd sword/examples/web
 cargo run
 ```
 
-Luego abre `http://localhost:3000` en el navegador.
+La API escucha en `http://localhost:8081/api`, y el cliente de navegador incluido está en
+`http://localhost:8081/api/static/`.
 
 <div class="sword-cta">
 <h2>¿Listo para construir con Sword?</h2>

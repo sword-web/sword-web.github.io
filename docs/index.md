@@ -17,7 +17,7 @@ keywords:
 layout: home
 
 hero:
-  text: "Server-side Application Framework"
+  text: "The Server-side Application Framework"
   tagline: Progressive, modular and opinionated
   image:
     light:
@@ -57,7 +57,8 @@ cd sword/examples/web
 cargo run
 ```
 
-Then open `http://localhost:3000` in your browser.
+The API listens on `http://localhost:8081/api`, and the bundled browser client is at
+`http://localhost:8081/api/static/`.
 
 <div class="sword-cta">
 <h2>Ready to build with Sword?</h2>

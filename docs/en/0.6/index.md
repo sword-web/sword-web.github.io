@@ -18,7 +18,7 @@ keywords:
 layout: home
 
 hero:
-  text: "Server-side Application\nFramework"
+  text: "The Rust Server-side Application Framework"
   tagline: Progressive, modular, and opinionated
   image:
     light:
@@ -43,7 +43,7 @@ hero:
 
 - Async by default: built on the Tokio ecosystem.
 - Modular: modules and dependency injection are part of the core.
-- Web, Socket.IO and gRPC controllers in one framework.
+- Web, Socket.IO, gRPC, Events controllers in one framework.
 - Scheduled jobs: cron, repeated and one-shot background tasks.
 - Validation, standardized error handling and TOML configuration built in.
 
@@ -57,7 +57,8 @@ cd sword/examples/web
 cargo run
 ```
 
-Then open `http://localhost:3000` in the browser.
+The API listens on `http://localhost:8081/api`, and the bundled browser client is at
+`http://localhost:8081/api/static/`.
 
 <div class="sword-cta">
 <h2>Ready to build with Sword?</h2>
