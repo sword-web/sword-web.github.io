@@ -59,4 +59,4 @@ async fn warm_up(&self, _: Uuid, _: JobScheduler) {
 
 The job scheduler is an engine of the application. It starts when `Application::run` is called and runs alongside the rest of the engines (Web, Socket.IO, Events or gRPC).
 
-The web example includes a jobs module with all three schedules on [GitHub](https://github.com/sword-web/sword/tree/main/examples/web/src/jobs).
+The `jobs` example has all three schedules on [GitHub](https://github.com/sword-web/sword/tree/main/examples/jobs).
