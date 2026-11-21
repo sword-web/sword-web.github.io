@@ -2,13 +2,16 @@ import { defineConfig, type DefaultTheme } from "vitepress"
 
 type Locale = "en" | "es"
 
-const docsVersion = "0.6"
+const stableVersion = "0.6"
+const devVersion = "dev"
+const versions = [stableVersion, devVersion]
 
 type PageNode = {
 	key: string
 	path?: string
 	collapsed?: boolean
 	items?: PageNode[]
+	versions?: string[]
 }
 
 const sidebarTree: PageNode[] = [
@@ -36,6 +39,11 @@ const sidebarTree: PageNode[] = [
 				path: "fundamental-concepts/configuration",
 			},
 			{ key: "modules", path: "fundamental-concepts/modules" },
+			{
+				key: "plugins",
+				path: "fundamental-concepts/plugins",
+				versions: ["dev"],
+			},
 			{ key: "controllers", path: "fundamental-concepts/controllers" },
 			{
 				key: "dependency-injection",
@@ -100,6 +108,11 @@ const sidebarTree: PageNode[] = [
 					{
 						key: "web-access-logger",
 						path: "practical-guides/web/access-logger",
+					},
+					{
+						key: "web-layers",
+						path: "practical-guides/web/layers",
+						versions: ["dev"],
 					},
 				],
 			},
@@ -209,7 +222,11 @@ const sidebarTree: PageNode[] = [
 		key: "complements",
 		collapsed: true,
 		items: [
-			{ key: "auto-layers", path: "complements/auto-layers" },
+			{
+				key: "auto-layers",
+				path: "complements/auto-layers",
+				versions: ["0.6"],
+			},
 			{ key: "hot-reload", path: "complements/hot-reload" },
 			{ key: "sword-cli", path: "complements/sword-cli" },
 		],
@@ -229,6 +246,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"application": "Application",
 		"configuration": "Configuration",
 		"modules": "Modules",
+		"plugins": "Plugins",
 		"controllers": "Controllers",
 		"dependency-injection": "Dependency Injection",
 		"interceptors": "Interceptors",
@@ -247,6 +265,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"web-streaming": "Streaming",
 		"web-openapi": "OpenAPI & Swagger UI",
 		"web-access-logger": "Access Logger",
+		"web-layers": "Tower Layers",
 		"socketio": "Socket.IO",
 		"socketio-configuration": "Configuration",
 		"socketio-controllers": "Controllers",
@@ -289,6 +308,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"application": "Aplicación",
 		"configuration": "Configuración",
 		"modules": "Módulos",
+		"plugins": "Plugins",
 		"controllers": "Controladores",
 		"dependency-injection": "Inyección de dependencias",
 		"interceptors": "Interceptores",
@@ -307,6 +327,7 @@ const labels: Record<Locale, Record<string, string>> = {
 		"web-streaming": "Streaming",
 		"web-openapi": "OpenAPI y Swagger UI",
 		"web-access-logger": "Access Logger",
+		"web-layers": "Layers de Tower",
 		"socketio": "Socket.IO",
 		"socketio-configuration": "Configuración",
 		"socketio-controllers": "Controladores",
@@ -339,16 +360,27 @@ const labels: Record<Locale, Record<string, string>> = {
 	},
 }
 
-function buildSidebar(locale: Locale): DefaultTheme.SidebarItem[] {
+function buildSidebar(locale: Locale, version: string): DefaultTheme.SidebarItem[] {
 	const build = (nodes: PageNode[]): DefaultTheme.SidebarItem[] =>
-		nodes.map((node) => ({
-			text: labels[locale][node.key],
-			...(node.path ? { link: `/${locale}/${docsVersion}/${node.path}` } : {}),
-			...(node.items ? { items: build(node.items) } : {}),
-			...(node.collapsed !== undefined ? { collapsed: node.collapsed } : {}),
-		}))
+		nodes
+			.filter((node) => !node.versions || node.versions.includes(version))
+			.map((node) => ({
+				text: labels[locale][node.key],
+				...(node.path ? { link: `/${locale}/${version}/${node.path}` } : {}),
+				...(node.items ? { items: build(node.items) } : {}),
+				...(node.collapsed !== undefined ? { collapsed: node.collapsed } : {}),
+			}))
 
 	return build(sidebarTree)
+}
+
+function versionSidebars(locale: Locale): DefaultTheme.Sidebar {
+	return Object.fromEntries(
+		versions.map((version) => [
+			`/${locale}/${version}/`,
+			buildSidebar(locale, version),
+		]),
+	)
 }
 
 export default defineConfig({
@@ -378,16 +410,28 @@ export default defineConfig({
 			.map((segment, index) => (index < 2 ? segment : segment.replace(/^\d+-/, "")))
 			.join("/")
 	},
+	transformPageData(pageData) {
+		const isDev =
+			pageData.relativePath.startsWith("en/dev/") ||
+			pageData.relativePath.startsWith("es/dev/")
+
+		if (!isDev) return
+
+		pageData.frontmatter.head ??= []
+		pageData.frontmatter.head.push(["meta", { name: "robots", content: "noindex" }])
+	},
 	locales: {
 		en: {
 			label: "English",
 			lang: "en",
-			link: "/en/0.6/",
+			link: "/en/",
 			themeConfig: {
 				logo: {
 					dark: "/logo-new.png",
 					light: "/logo-new-dark.png",
 				},
+				logoLink: { link: "/en/0.6/" },
+				notFound: { link: "/en/0.6/" },
 				nav: [
 					{ text: "Home", link: "/en/0.6/" },
 					{
@@ -395,18 +439,20 @@ export default defineConfig({
 						link: "https://github.com/sword-web/sword/tree/main/examples",
 					},
 				],
-				sidebar: buildSidebar("en"),
+				sidebar: versionSidebars("en"),
 			},
 		},
 		es: {
 			label: "Español",
 			lang: "es",
-			link: "/es/0.6/",
+			link: "/es/",
 			themeConfig: {
 				logo: {
 					dark: "/logo-new.png",
 					light: "/logo-new-dark.png",
 				},
+				logoLink: { link: "/es/0.6/" },
+				notFound: { link: "/es/0.6/" },
 				nav: [
 					{ text: "Inicio", link: "/es/0.6/" },
 					{
@@ -414,7 +460,7 @@ export default defineConfig({
 						link: "https://github.com/sword-web/sword/tree/main/examples",
 					},
 				],
-				sidebar: buildSidebar("es"),
+				sidebar: versionSidebars("es"),
 			},
 		},
 	},

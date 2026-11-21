@@ -1,0 +1,141 @@
+---
+title: "Interceptores en Controladores Socket.IO"
+description: "Cómo aplicar interceptores a controladores Socket.IO en Sword: OnConnect y el rol de Tower."
+outline: [2, 3]
+---
+
+# Interceptores en Controladores Socket.IO
+
+En los controladores Socket.IO, los interceptores funcionan de manera diferente a los interceptores de controladores web. Esto se debe a que la naturaleza de las conexiones en tiempo real y el flujo de eventos difiere del flujo de solicitudes HTTP tradicionales.
+
+A diferencia de los interceptores de controladores web, el interceptor se ejecuta solo en el handshake inicial evento `connection`. Luego, cada evento bajo el namespace no ejecutará el interceptor.
+
+## Interceptores tradicionales
+
+### El Trait 'OnConnect'
+
+Este trait permite definir lógica personalizada que se ejecuta antes de que un cliente se conecte a un namespace en concreto.
+
+::: code-group
+
+```rust [interceptor.rs]
+use sword::prelude::*;
+use sword::socketio::*;
+
+#[derive(Interceptor)]
+struct EventLogger;
+
+impl OnConnect for EventLogger {
+    type Error = String;
+
+    async fn on_connect(&self, ctx: SocketContext) -> Result<(), Self::Error> {
+        println!("New connection - Socket ID: {}", ctx.id());
+
+        Ok(())
+    }
+}
+```
+
+```rust [controller.rs]
+use sword::prelude::*;
+use sword::socketio::*;
+
+#[controller(kind = Controller::SocketIo, namespace = "/events")]
+#[interceptor(EventLogger)]
+struct EventController;
+
+impl EventController {
+    #[on("connection")]
+    async fn on_connect(&self, ctx: SocketContext) {
+        println!("Client connected: {}", ctx.id());
+    }
+
+    #[on("event")]
+    async fn handle_message_event(&self, ctx: SocketContext) {
+        // ... do something with the event
+    }
+}
+```
+
+:::
+
+:::info
+Como habrás notado, es necesario definir un tipo de error asociado. Este puede tener la estructura o formato que estimes conveniente, pero debe implementar el trait `Display`.
+
+:::
+
+## Tower y Socket.IO
+
+En Socket.IO conviene distinguir dos cosas:
+
+- Las layers globales aplican porque Socket.IO se monta sobre el runtime web de la aplicación. Una layer global de CORS, por ejemplo, puede influir en el handshake inicial y en la solicitud HTTP asociada al transporte `polling` o `websocket`.
+- Las layers locales vía `#[interceptor(expr)]` no se soportan para lógica de conexión.
+
+Si necesitas lógica específica de conexión en Socket.IO, la forma correcta es mediante `OnConnect`.
+
+## Extensiones
+
+En Socket.IO existe un concepto relacionado, pero distinto al de las extensiones web:
+
+- `ctx.extensions()` da acceso a las extensiones del socket.
+- `ctx.http_extensions()` da acceso a las extensiones HTTP asociadas a la solicitud inicial.
+
+### Ejemplo de uso de extensiones
+
+El interceptor puede leer información del handshake y dejarla lista para los handlers en eventos posteriores:
+
+::: code-group
+
+```rust [interceptor.rs]
+use sword::prelude::*;
+use sword::socketio::*;
+use sword::web::RequestId;
+
+#[derive(Interceptor)]
+struct UserInterceptor;
+
+impl OnConnect for UserInterceptor {
+    type Error = String;
+
+    async fn on_connect(&self, ctx: SocketContext) -> Result<(), Self::Error> {
+        let request_id = ctx
+            .http_extensions()
+            .get::<RequestId>()
+            .map(|r| r.to_string())
+            .unwrap_or_default();
+
+        ctx.extensions().insert(request_id);
+
+        Ok(())
+    }
+}
+```
+
+```rust [controller.rs]
+use sword::prelude::*;
+use sword::socketio::*;
+
+#[controller(kind = Controller::SocketIo, namespace = "/events")]
+#[interceptor(UserInterceptor)]
+struct EventController;
+
+impl EventController {
+    #[on("message")]
+    async fn handle_message(&self, ctx: SocketContext) {
+        let request_id = ctx.extensions().get::<String>();
+        // ... use the stored request id
+    }
+}
+```
+
+:::
+
+### Diferencia entre los métodos 'extensions' y 'http_extensions'
+
+**Método 'extensions'**
+
+Proveen acceso a los datos del socket. Viven durante toda la conexión y se comparten entre todos los eventos del socket. Es el lugar para que el interceptor escriba y los handlers lean los datos que necesiten durante la vida de la conexión.
+
+**Método 'http_extensions'**
+
+Proveen acceso a las extensiones de la request HTTP del handshake que estableció la conexión.

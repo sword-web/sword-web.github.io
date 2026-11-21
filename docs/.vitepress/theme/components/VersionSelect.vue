@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue"
-import { useData, useRoute, useRouter } from "vitepress"
+import { useRoute, useRouter } from "vitepress"
 
 type Version = {
 	value: string
@@ -10,12 +10,11 @@ type Version = {
 
 const versions: Version[] = [
 	{ value: "0.6", label: "0.6" },
-	{ value: "0.7", label: "0.7 (next)", disabled: true },
+	{ value: "dev", label: "dev (next)" },
 ]
 
 const route = useRoute()
 const router = useRouter()
-const { lang } = useData()
 
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
@@ -25,6 +24,8 @@ const current = computed(() => {
 	return segments[1] ?? "0.6"
 })
 
+const currentLocale = computed(() => (route.path.startsWith("/es/") ? "es" : "en"))
+
 const currentLabel = computed(
 	() => versions.find((version) => version.value === current.value)?.label ?? current.value,
 )
@@ -32,7 +33,7 @@ const currentLabel = computed(
 function choose(version: Version) {
 	open.value = false
 	if (version.disabled || version.value === current.value) return
-	router.go(`/${lang.value}/${version.value}/`)
+	router.go(`/${currentLocale.value}/${version.value}/`)
 }
 
 function onDocumentClick(event: MouseEvent) {
