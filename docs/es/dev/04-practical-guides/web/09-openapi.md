@@ -1,19 +1,14 @@
 ---
-title: "OpenAPI y Swagger UI"
-description: "Sirve especificaciones OpenAPI y monta Swagger UI con cero código. Solo agrega configuración."
+title: "OpenAPI"
+description: "Sirve especificaciones OpenAPI y monta una interfaz de referencia interactiva (Swagger UI o Scalar) con cero código. Solo agrega configuración."
 outline: [2, 3]
 keywords:
-  ["openapi", "swagger", "swagger ui", "api documentation", "spec", "yaml", "json", "sword web"]
+  ["openapi", "swagger", "swagger ui", "scalar", "api documentation", "spec", "yaml", "json", "sword web"]
 ---
 
-# OpenAPI y Swagger UI
+# OpenAPI
 
-Puedes servir archivos de especificación OpenAPI y montar Swagger UI con **cero código**, solo habilita el feature y agrega la configuración.
-
-```toml
-[dependencies]
-sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web", "web-swagger-ui"] }
-```
+Puedes servir especificaciones OpenAPI y montar una interfaz de referencia interactiva con **cero código**, solo habilita un feature y agrega la configuración. Puedes elegir entre Swagger UI y Scalar.
 
 ## Configuración
 
@@ -26,12 +21,36 @@ version = "1.0.0"
 spec-file-paths = ["config/openapi.yaml", "config/openapi-test.yaml"]
 ```
 
-Una vez configurado, abre `/docs` en el navegador para explorar la API interactivamente.
-
 :::info Nota sobre la ruta de la especificación
 Si tienes un `router-prefix` configurado este afectará la ruta de la especificación.
 :::
 
-## Múltiples Especificaciones
+## Múltiples especificaciones
 
-Puedes servir múltiples archivos de especificación, cada uno obtiene su propia entrada en la url y es seleccionable desde el menú desplegable de Swagger UI.
+Puedes servir múltiples archivos de especificación, cada uno obtiene su propia entrada en la url y es seleccionable desde el menú desplegable de la interfaz.
+
+## Swagger UI
+
+Swagger UI renderiza la especificación OpenAPI como una interfaz web interactiva que permite visualizar y probar cada endpoint directamente desde el navegador. Habilita la feature `web-swagger-ui`:
+
+```toml
+[dependencies]
+sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web", "web-swagger-ui"] }
+```
+
+Consulta la [documentación de Swagger UI](https://swagger.io/tools/swagger-ui/) para conocer sus opciones de personalización.
+
+## Scalar
+
+Scalar renderiza la misma especificación OpenAPI con una interfaz interactiva moderna, temas personalizables y un cliente integrado para probar las requests. Habilita la feature `web-scalar-ui`:
+
+```toml
+[dependencies]
+sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web", "web-scalar-ui"] }
+```
+
+Consulta la [documentación de Scalar](https://guides.scalar.com/scalar/scalar-api-references) para conocer sus opciones de configuración y temas.
+
+## Rutas
+
+La interfaz se sirve en `/docs`. Si habilitas `web-swagger-ui` y `web-scalar-ui` al mismo tiempo, cada una se monta en su propia ruta: Swagger en `/docs/swagger-ui` y Scalar en `/docs/scalar-ui`.

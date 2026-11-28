@@ -30,6 +30,7 @@ A web application can be extended with these features:
 - `web-multipart`: Enables support for `multipart/form-data` in HTTP controllers.
 - `web-validator`: Enables input data validation in web controllers with the `validator` crate.
 - `web-swagger-ui`: Enables Swagger UI to serve OpenAPI specifications.
+- `web-scalar-ui`: Enables Scalar UI to serve OpenAPI specifications.
 
 ## Socket.IO Application
 

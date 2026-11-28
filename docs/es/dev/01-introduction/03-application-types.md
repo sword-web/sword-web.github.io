@@ -30,6 +30,7 @@ Una aplicación web puede ser complementada con estas features:
 - `web-multipart`: Habilita soporte para `multipart/form-data` en controladores HTTP.
 - `web-validator`: Habilita validación de datos de entrada en controladores web de la mano del crate `validator`.
 - `web-swagger-ui`: Habilita Swagger UI para servir especificaciones OpenAPI.
+- `web-scalar-ui`: Habilita Scalar UI para servir especificaciones OpenAPI.
 
 ## Aplicación Socket.IO
 
