@@ -7,7 +7,7 @@ aside: false
 
 # Scheduling
 
-Each method of a job controller is scheduled with one of three attributes: `cron`, `repeated`, or `once`. You can combine as many jobs as you want in a single controller.
+Each method of a job controller is scheduled with one of three attributes: cron, repeated, or once. You can combine as many jobs as you want in a single controller.
 
 ## Cron schedules
 

@@ -36,11 +36,11 @@ As you've seen, it is necessary to implement `thiserror::Error` for the `HttpErr
 - `code`: HTTP status code `u16` to return. Required.
 - `message`: Message to return in the response. It can be a literal or a variant field.
 - `error` and `errors`: Variant field that will be serialized and returned in the response. Only for variants with named fields.
-- `transparent`: only on variants without fields, delegates to another `HttpError` type.
+- `transparent`: only on variants with a single unnamed field, delegates to another HttpError type.
 
 ## Tracing
 
-Another interesting aspect of `HttpError` is that it lets you enable `tracing` for each variant through the `#[tracing(level)]` attribute. This generates structured logs with the error information and the variant fields.
+Another interesting aspect of HttpError is that it lets you enable tracing for each variant through the `#[tracing(level)]` attribute. This generates structured logs with the error information and the variant fields.
 
 Valid levels: `trace`, `debug`, `info`, `warn`, `error`.
 

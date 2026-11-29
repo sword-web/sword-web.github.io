@@ -8,7 +8,7 @@ outline: [2, 3]
 
 Sword, Summer and Loco allows build applications and services in Rust with different structures and scopes. The table lists what each framework provides in its latest published version.
 
-| Capability                   | Sword 0.6                                          | Summer 0.7                                             | Loco 1.3       |
+| Capability                   | Sword 0.7                                          | Summer 0.7                                             | Loco 1.3       |
 | ---------------------------- | -------------------------------------------------- | ------------------------------------------------------ | -------------- |
 | HTTP                         | axum                                               | axum                                                   | axum           |
 | gRPC                         | tonic                                              | tonic                                                  | —              |
@@ -19,7 +19,7 @@ Sword, Summer and Loco allows build applications and services in Rust with diffe
 | Same model across transports | Controllers, modules and DI shared by every engine | Plugins with DI while the controller API is per plugin | Web only       |
 | Middleware                   | Unified Interceptors and Tower layers              | tower-http and plugins                                 | tower-http     |
 | Configuration                | TOML                                               | TOML                                                   | YAML           |
-| OpenAPI                      | utoipa and Swagger UI                              | aide                                                   | —              |
+| OpenAPI                      | utoipa, Swagger UI and Scalar                      | aide                                                   | —              |
 | CLI                          | In development                                     | —                                                      | `cargo loco`   |
 
 ## Advantages of Sword

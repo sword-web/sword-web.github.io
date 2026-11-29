@@ -466,6 +466,10 @@ export default defineConfig({
 	},
 	themeConfig: {
 		siteTitle: "",
+		logo: {
+			dark: "/logo-new.png",
+			light: "/logo-new-dark.png",
+		},
 		socialLinks: [{ icon: "github", link: "https://github.com/sword-web" }],
 		aside: false,
 	},

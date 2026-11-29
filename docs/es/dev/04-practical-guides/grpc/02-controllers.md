@@ -18,7 +18,7 @@ use sword::prelude::*;
 
 use super::proto::*;
 
-#[controller(kind = Controller::Grpc, service = UserGrpcServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 pub struct UsersController;
 
 #[sword::grpc::async_trait]
@@ -62,13 +62,13 @@ message UserItem {
 #### Atributo `#[controller]`
 
 ```rust
-#[controller(kind = Controller::Grpc, service = UserGrpcServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 ```
 
 **Parámetros**
 
 - `kind = Controller::Grpc`: marca la estructura como controlador gRPC.
-- `service = UserGrpcServiceServer`: servidor generado por Tonic para el servicio que implementa.
+- `server = UserGrpcServiceServer`: servidor generado por Tonic para el servicio que implementa.
 
 ---
 
@@ -79,7 +79,7 @@ message UserItem {
 impl UserGrpcService for UsersController { ... }
 ```
 
-De la misma forma que lo establece `tonic`, este atributo es necesario para implementar el trait generado al compilar los contratos `.proto`, esto permite que los métodos del trait puedan ser `async` y sean registrados correctamente en el servidor gRPC.
+Como en `tonic`, este atributo es necesario para implementar el trait generado al compilar los contratos `.proto`. Permite que los métodos del trait sean `async` y se registren correctamente en el servidor gRPC.
 
 </ApiSection>
 

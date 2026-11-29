@@ -76,7 +76,7 @@ Ese flujo se explica en [Inyección de dependencias](/es/dev/fundamental-concept
 
 ## Tipo de retorno
 
-Sword busca simplificar y estandarizar las respuestas HTTP hacia un formato JSON común, por lo que el tipo de retorno recomendado es `JsonResponse` o `WebResult` el cual es un alias de `Result<JsonResponse, JsonResponse>`.
+Sword busca simplificar y estandarizar las respuestas HTTP hacia un formato JSON común. Por eso el tipo de retorno recomendado es `JsonResponse` o `WebResult`, un alias de `Result<JsonResponse, JsonResponse>`.
 
 También puedes usar `WebResult<JsonResponse>` explícitamente para mayor claridad:
 

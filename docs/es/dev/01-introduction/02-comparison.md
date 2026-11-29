@@ -8,7 +8,7 @@ outline: [2, 3]
 
 Sword, Summer y Loco permiten construir aplicaciones y servicios en Rust con estructuras y alcances distintos. La tabla lista qué ofrece cada framework en su última versión publicada.
 
-| Capacidad                      | Sword 0.6                                                     | Summer 0.7                                                    | Loco 1.3       |
+| Capacidad                      | Sword 0.7                                                     | Summer 0.7                                                    | Loco 1.3       |
 | ------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------- | -------------- |
 | HTTP                           | axum                                                          | axum                                                          | axum           |
 | gRPC                           | tonic                                                         | tonic                                                         | —              |
@@ -19,7 +19,7 @@ Sword, Summer y Loco permiten construir aplicaciones y servicios en Rust con est
 | Mismo modelo entre transportes | Controladores, módulos e ID compartidos por todos los motores | Plugins con ID mientras la API de controladores es por plugin | Solo web       |
 | Middleware                     | Interceptores y layers de Tower unificados                    | tower-http y plugins                                          | tower-http     |
 | Configuración                  | TOML                                                          | TOML                                                          | YAML           |
-| OpenAPI                        | utoipa y Swagger UI                                           | aide                                                          | —              |
+| OpenAPI                        | utoipa, Swagger UI y Scalar                                   | aide                                                          | —              |
 | CLI                            | En desarrollo                                                 | —                                                             | `cargo loco`   |
 
 ## Ventajas de Sword

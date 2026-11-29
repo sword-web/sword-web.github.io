@@ -53,4 +53,4 @@ Consulta la [documentación de Scalar](https://guides.scalar.com/scalar/scalar-a
 
 ## Rutas
 
-La interfaz se sirve en `/docs`. Si habilitas `web-swagger-ui` y `web-scalar-ui` al mismo tiempo, cada una se monta en su propia ruta: Swagger en `/docs/swagger-ui` y Scalar en `/docs/scalar-ui`.
+La interfaz se sirve en `/docs`. Si habilitas `web-swagger-ui` y `web-scalar-ui` al mismo tiempo, cada una se monta en su propia ruta. Swagger queda en `/docs/swagger-ui` y Scalar en `/docs/scalar-ui`.

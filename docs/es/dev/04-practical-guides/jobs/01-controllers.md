@@ -20,11 +20,11 @@ Los controladores de jobs se habilitan con la feature `jobs`:
 sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["jobs"] }
 ```
 
-Habilitando esta feature puedes usar el import `sword::jobs::*` como prelude, que expone los atributos `cron`, `repeated` y `once` junto con `Uuid` y `JobScheduler`.
+Habilitando esta feature puedes usar el import `sword::jobs::*` como prelude. Expone los atributos cron, repeated y once, además de `Uuid` y `JobScheduler`.
 
 ## Definir un controlador de jobs
 
-Un controlador de jobs es una estructura anotada con `#[controller(kind = Controller::JobHandler)]`. A diferencia de los demás tipos de controlador, no recibe datos de enrutamiento (`path`, `namespace` ni `service`):
+Un controlador de jobs es una estructura anotada con `#[controller(kind = Controller::Jobs)]`. A diferencia de los demás tipos de controlador, no recibe datos de enrutamiento (`path`, `namespace` ni `service`):
 
 ```rust
 use std::time::Duration;
@@ -32,7 +32,7 @@ use std::time::Duration;
 use sword::jobs::*;
 use sword::prelude::*;
 
-#[controller(kind = Controller::JobHandler)]
+#[controller(kind = Controller::Jobs)]
 pub struct CleanupJobs;
 
 impl CleanupJobs {
@@ -53,7 +53,7 @@ async fn job_name(&self, uuid: Uuid, scheduler: JobScheduler)
 
 - `&self`: la instancia del controlador, para que un job pueda usar dependencias inyectadas.
 - `uuid`: el identificador único del job en ejecución.
-- `scheduler`: el `JobScheduler` en ejecución, útil para inspeccionar el job o consultar su próximo tick.
+- `scheduler`: el JobScheduler en ejecución, útil para inspeccionar el job o consultar su próximo tick.
 
 La macro valida esta firma en tiempo de compilación y reporta un error claro cuando no coincide.
 
@@ -70,7 +70,7 @@ use sword::prelude::*;
 #[injectable]
 pub struct EmailService;
 
-#[controller(kind = Controller::JobHandler)]
+#[controller(kind = Controller::Jobs)]
 pub struct NotificationJobs {
     email: Arc<EmailService>,
 }

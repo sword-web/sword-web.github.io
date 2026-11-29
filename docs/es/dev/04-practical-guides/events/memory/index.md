@@ -92,17 +92,17 @@ pub struct OrderCreated {
 
 :::
 
-Un `publish` exitoso solo confirma que el evento quedó en el canal, no que se haya manejado.
+Un publish exitoso solo confirma que el evento quedó en el canal, no que se haya manejado.
 
-El canal tiene una capacidad fija y es compartido por todos los eventos. Cuando está lleno, `publish` espera a que se libere espacio en lugar de descartar el evento.
+El canal tiene una capacidad fija y es compartido por todos los eventos. Cuando está lleno, publish espera a que se libere espacio en lugar de descartar el evento.
 
 El único error propio del transporte es `EventPublishError::Closed`, que aparece cuando el engine dejó de recibir.
 
-Para la firma de `publish` y el resto de errores, ver [Manejo de eventos](/es/dev/practical-guides/events/handling-events).
+Para la firma de publish y el resto de errores, ver [Manejo de eventos](/es/dev/practical-guides/events/handling-events).
 
 ## Suscripción a eventos
 
-Selecciona el transporte del controlador con el atributo `transport` en la macro `controller` del controlador. Si el controlador maneja eventos de múltiples transportes entonces cada handler puede usar el atributo `transport` en la macro `subscribe`.
+Selecciona el transporte del controlador con el atributo `transport` en la macro `controller`. Si el controlador maneja eventos de múltiples transportes, cada handler puede declarar el suyo en la macro `subscribe`.
 
 ```rust
 use std::sync::Arc;

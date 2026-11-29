@@ -36,11 +36,11 @@ Como habrás visto, es necesario implementar `thiserror::Error` para que la macr
 - `code`: Código de estado HTTP `u16` a retornar. Obligatorio.
 - `message`: Mensaje a retornar en la respuesta. Puede ser un literal o un campo de la variante.
 - `error` y `errors`: Campo de la variante que será serializado y retornado en la respuesta. Solo para variantes con campos nombrados.
-- `transparent`: solo en variante sin campos, delega en otro tipo `HttpError`.
+- `transparent`: solo en variante con un único campo sin nombre, delega en otro tipo HttpError.
 
 ## Tracing
 
-Otro aspecto interesante de `HttpError` es que permite habilitar `tracing` para cada variante mediante el atributo `#[tracing(nivel)]`. Esto genera logs estructurados con información del error y los campos de la variante.
+Otro aspecto interesante de HttpError es que permite habilitar tracing para cada variante mediante el atributo `#[tracing(nivel)]`. Esto genera logs estructurados con información del error y los campos de la variante.
 
 Niveles validos: `trace`, `debug`, `info`, `warn`, `error`.
 

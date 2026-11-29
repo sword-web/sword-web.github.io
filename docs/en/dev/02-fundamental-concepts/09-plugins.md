@@ -135,3 +135,5 @@ In this case `expect` is used because the plugin configuration is required. [Lea
 ## Distribution
 
 It is recommended to distribute plugins following the _'one plugin per crate'_ approach, that is, create and publish plugins with a single feature as a separate crate.
+
+For reference implementations, see the [`plugins`](https://github.com/sword-web/sword/tree/main/examples/plugins) example in the repository.

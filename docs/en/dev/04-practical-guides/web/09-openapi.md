@@ -53,4 +53,4 @@ See the [Scalar documentation](https://guides.scalar.com/scalar/scalar-api-refer
 
 ## Routes
 
-The reference UI is served at `/docs`. If you enable `web-swagger-ui` and `web-scalar-ui` at the same time, each one is mounted on its own path: Swagger at `/docs/swagger-ui` and Scalar at `/docs/scalar-ui`.
+The reference UI is served at `/docs`. If you enable `web-swagger-ui` and `web-scalar-ui` at the same time, each one is mounted on its own path. Swagger is at `/docs/swagger-ui` and Scalar at `/docs/scalar-ui`.

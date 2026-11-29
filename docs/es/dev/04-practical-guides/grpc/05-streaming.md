@@ -10,7 +10,7 @@ Los RPC de streaming permiten transferir secuencias de mensajes en lugar de un �
 
 ## Streaming de servidor
 
-En server streaming el cliente envía una solicitud y el servidor responde con un stream de mensajes. El trait generado por `tonic` define un tipo asociado por método (por ejemplo `type StreamUsersStream`) al que asignas `GrpcStream<T>`, y debes retornar `GrpcResult<Self::XxxStream>`.
+En server streaming el cliente envía una solicitud y el servidor responde con un stream de mensajes. El trait generado por `tonic` define un tipo asociado por método al que asignas `GrpcStream<T>`, y debes retornarlo envuelto en `GrpcResult<T>`.
 
 Puedes construir el stream con `async_stream::try_stream` y envolverlo con `GrpcResponse::stream()`:
 
@@ -22,13 +22,13 @@ use sword::grpc::*;
 use sword::prelude::*;
 use tokio::time::{self, Duration};
 
-#[controller(kind = Controller::Grpc, service = UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 pub struct UsersController {
     users: Arc<UserRepository>,
 }
 
 #[sword::grpc::async_trait]
-impl UserService for UsersController {
+impl UserGrpcService for UsersController {
     type StreamUsersStream = GrpcStream<UserItem>;
 
     async fn stream_users(
@@ -50,21 +50,18 @@ impl UserService for UsersController {
 }
 ```
 
-`GrpcResponse::stream()` caja y envuelve el stream en una `Response<GrpcStream<T>>`, lista para que el servidor la envíe al cliente.
-
 ## Streaming de cliente
 
-En client streaming el cliente envía un stream de mensajes y el servidor responde con un único mensaje. El método recibe `Request<tonic::Streaming<T>>`. Con `into_inner()` obtienes el stream y lo iteras por mensajes:
+En client streaming el cliente envía un stream de mensajes y el servidor responde con un único mensaje.
 
 ```rust
 use sword::grpc::*;
 use sword::prelude::*;
-use tonic::Streaming;
 
 #[sword::grpc::async_trait]
-impl UserService for UsersController {
+impl UserGrpcService for UsersController {
     async fn upload_users(&self, req: Request<Streaming<UserItem>>) -> GrpcResult<UploadReply> {
-        let mut stream = req.into_inner();
+        let mut stream = req.into_inner(); // extrae el stream para iterar sobre los mensajes
 
         let mut count = 0u32;
         while let Some(item) = stream.message().await? {
@@ -77,20 +74,17 @@ impl UserService for UsersController {
 }
 ```
 
-`stream.message().await` devuelve `Result<Option<T>, tonic::Status>`, con `Some` por cada mensaje recibido y `None` cuando el cliente cierra el stream.
-
 ## Streaming bidireccional
 
-En bidi streaming ambos lados envían y reciben streams de forma concurrente. Recibes `Request<tonic::Streaming<T>>` y retornas `GrpcResult<Self::XxxStream>`, así que puedes combinar la iteración del stream entrante con `async_stream` para la respuesta:
+En bidi streaming ambos lados envían y reciben streams de forma concurrente.
 
 ```rust
 use async_stream::try_stream;
 use sword::grpc::*;
 use sword::prelude::*;
-use tonic::Streaming;
 
 #[sword::grpc::async_trait]
-impl UserService for UsersController {
+impl UserGrpcService for UsersController {
     type ChatStream = GrpcStream<ChatReply>;
 
     async fn chat(&self, req: Request<Streaming<ChatMessage>>) -> GrpcResult<Self::ChatStream> {

@@ -77,7 +77,7 @@ pub fn event(&self) -> Option<&str>
 - `Some(event_name)` in message handlers.
 
 :::info
-When you call this method in the `connection` or `disconnection` event, it returns `None`.
+When you call this method in the connection or disconnection event, it returns `None`.
 :::
 
 ---
@@ -91,7 +91,7 @@ pub fn disconnect_reason(&self) -> Option<&DisconnectReason>
 **Returns**
 
 - `Some(reason)` in disconnection handlers.
-- `None` in `connect`/`message`.
+- `None` in the connection and message events.
 
 **When to use it**
 
@@ -161,7 +161,7 @@ This method consumes the internal payload. A second call in the same handler fai
 ```rust
 pub fn try_data_validator<T>(&self) -> Result<T, SocketError>
 where
-    T: DeserializeOwned + Validate
+    T: DeserializeOwned + Validate + std::fmt::Debug
 ```
 
 **Returns**

@@ -89,8 +89,10 @@ async fn create_user(ValidatedBody(body): ValidatedBody<CreateUserDto>) -> impl 
 ```
 
 ```rust [Sword]
+use serde::Deserialize;
 use sword::prelude::*;
 use sword::web::*;
+use validator::Validate;
 
 #[derive(Debug, Deserialize, Validate)]
 struct CreateUserDto {
@@ -142,4 +144,4 @@ impl RequestExt for Request {
 }
 ```
 
-Con este trait, puedes acceder fácilmente a información almacenada en las extensiones de la solicitud. No obstante podrías añadir lógica adicional, como validaciones o transformaciones, para mejorar la funcionalidad de la `Request` base.
+Con este trait, puedes acceder fácilmente a información almacenada en las extensiones de la solicitud. No obstante podrías añadir lógica adicional, como validaciones o transformaciones, para mejorar la funcionalidad de la Request base.

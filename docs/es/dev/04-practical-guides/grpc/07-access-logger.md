@@ -46,10 +46,10 @@ skip-paths = [
 | `status`     | Código de status gRPC, renderizado desde `Code` (por ejemplo `Ok`, `InvalidArgument`). |
 | `latency`    | Tiempo de procesamiento, formateado desde `Duration` (por ejemplo `1.234ms`).          |
 | `request_id` | Valor de `x-request-id`, o `-` si el header no está presente.                          |
-| `rpc`        | Ruta del RPC, por ejemplo `/users.UserService/GetUser`.                                |
+| `rpc`        | Ruta del RPC, por ejemplo `/users.UserGrpcService/GetUser`.                                |
 
 Los RPC que coinciden con `skip-paths` no se miden ni se registran.
 
 ## Identificador de solicitud
 
-El logger reutiliza el header `x-request-id` que fija el `RequestIdLayer` integrado, el cual también se aplica a las solicitudes gRPC para correlación. Si el header no está presente, usa un placeholder `-`.
+El logger reutiliza el header `x-request-id` que fija el `RequestIdLayer` integrado, el cual también se aplica a las solicitudes gRPC para correlación. Se registra el valor completo. Si el header no está presente, usa un placeholder `-`.

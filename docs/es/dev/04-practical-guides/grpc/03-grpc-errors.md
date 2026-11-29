@@ -29,13 +29,13 @@ pub enum UserError {
 }
 ```
 
-Como habrás visto, es necesario implementar `thiserror::Error` para que la macro `GrpcError` funcione correctamente. Esto permite que el error pueda ser propagado y transformado con más facilidad entre diferentes variantes.
+Como habrás visto, es necesario implementar `thiserror::Error` para que la macro GrpcError funcione correctamente. Esto permite que el error pueda ser propagado y transformado con más facilidad entre diferentes variantes.
 
 ## Atributos disponibles
 
-- `code`: Código gRPC `&str` a retornar. Obligatorio.
-- `message`: Mensaje a retornar en el `Status`. Puede ser un literal o un campo de la variante.
-- `transparent`: solo en variante sin campos, delega en otro tipo `GrpcError`.
+- `code`: Código gRPC `&str` a retornar. Opcional, por defecto `"unknown"`.
+- `message`: Mensaje a retornar en el status. Puede ser un literal o un campo de la variante.
+- `transparent`: solo en variante con un único campo sin nombre, delega en otro tipo GrpcError.
 - `tracing`: nivel de tracing para la variante. Ver [Tracing](#tracing).
 
 Niveles válidos para tracing: `trace`, `debug`, `info`, `warn`, `error`.
@@ -68,7 +68,7 @@ Los valores aceptados por `code` siguen la [referencia de códigos de status de 
 
 ## Errores enriquecidos con 'GrpcStatus'
 
-`GrpcError` cubre la propagación de errores de dominio con `?`, pero a veces necesitas una respuesta de error con más información: el estándar [gRPC Richer Error Model](https://grpc.io/docs/guides/error/) define detalles estructurados que los clientes pueden leer (field violations, localized messages, retry hints, etc.). Para eso, Sword expone `GrpcStatus`, un builder de status con detalles encadenables.
+GrpcError cubre la propagación de errores de dominio con `?`, pero a veces necesitas una respuesta de error con más información: el estándar [gRPC Richer Error Model](https://grpc.io/docs/guides/error/) define detalles estructurados que los clientes pueden leer (field violations, localized messages, retry hints, etc.). Para eso, Sword expone `GrpcStatus`, un builder de status con detalles encadenables.
 
 Habilita la feature `grpc-error-details`:
 
@@ -77,7 +77,7 @@ Habilita la feature `grpc-error-details`:
 sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["grpc", "grpc-error-details"] }
 ```
 
-`GrpcStatus` ofrece un constructor por código de estado (`GrpcStatus::InvalidArgument()`, `GrpcStatus::NotFound()`, ...) y builders encadenables para los detalles. Se convierte a `tonic::Status` con `.into()` o `.build()`:
+GrpcStatus ofrece un constructor por código de estado (`GrpcStatus::InvalidArgument()`, `GrpcStatus::NotFound()`, ...) y builders encadenables para los detalles. Se convierte a `tonic::Status` con `.into()` o `.build()`:
 
 ```rust
 use sword::grpc::*;
@@ -175,7 +175,7 @@ pub fn resource_info(resource_type: impl Into<String>, resource_name: impl Into<
 
 ## Leyendo los detalles en el cliente
 
-Puedes reconstruir el `GrpcStatus` desde el `tonic::Status` recibido con `GrpcStatus::from_status(&status)` y leer los detalles con `StatusExt::get_error_details()`:
+Puedes reconstruir el status desde el `tonic::Status` recibido con `GrpcStatus::from_status(&status)` y leer los detalles con `StatusExt::get_error_details()`:
 
 ```rust
 use sword::grpc::*;
@@ -189,12 +189,12 @@ if let Some(bad_request) = details.bad_request() {
 ```
 
 ::: tip ¿Cuándo usar GrpcError o GrpcStatus?
-`GrpcError` convierte errores de dominio a `Status` para propagarlos con `?` en cualquier método. `GrpcStatus` construye directamente una respuesta de error rica con detalles estructurados. Ambos pueden coexistir, usa `GrpcError` para el flujo normal de errores y `GrpcStatus` cuando necesites adjuntar detalles estandarizados.
+GrpcError convierte errores de dominio a `Status` para propagarlos con `?` en cualquier método. GrpcStatus construye directamente una respuesta de error rica con detalles estructurados. Ambos coexisten: usa GrpcError para el flujo normal de errores y GrpcStatus cuando necesites adjuntar detalles estandarizados.
 :::
 
 ## Tracing
 
-Otro aspecto interesante de `GrpcError` es que permite habilitar `tracing` para cada variante mediante el atributo `tracing = <nivel>` (o el shorthand compatible `#[tracing(nivel)]`). Esto genera logs estructurados con información del error y los campos de la variante.
+Otro aspecto interesante de GrpcError es que permite habilitar tracing para cada variante mediante el atributo `tracing = <nivel>` (o el shorthand compatible `#[tracing(nivel)]`). Esto genera logs estructurados con información del error y los campos de la variante.
 
 Por ejemplo, para `UserError::Conflict` con `tracing = error`:
 
@@ -210,12 +210,12 @@ Conflict {
 La salida en consola se vería así:
 
 ```text
-ERROR gRPC error response error="Conflicto en username: Alice" error_type="Conflict" grpc_code="already_exists" field="username" value="Alice"
+ERROR gRPC error response error="Conflicto en username: Alice" error_type="Conflict" grpc_code="AlreadyExists" field="username" value="Alice"
 ```
 
 ### Nivel por defecto
 
-Cuando no se especifica `tracing`, el nivel se deriva del código gRPC, siguiendo la política `auto` del [access logger](/es/dev/practical-guides/grpc/access-logger#niveles):
+Cuando no se especifica `tracing`, el nivel se deriva del código gRPC, siguiendo la política auto del [access logger](/es/dev/practical-guides/grpc/access-logger#niveles):
 
 | Código                         | Nivel   |
 | ------------------------------ | ------- |

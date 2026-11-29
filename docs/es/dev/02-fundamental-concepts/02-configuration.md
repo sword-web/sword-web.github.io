@@ -25,7 +25,7 @@ use serde::Deserialize;
 use sword::prelude::*;
 
 #[config(key = "database")]
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Clone, Deserialize)]
 struct DatabaseConfig {
     database_url: String,
     max_connections: u32,
@@ -188,7 +188,7 @@ use serde::Deserialize;
 use sword::prelude::*;
 
 #[config(key = "database")]
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct DatabaseConfig {
     database_url: String,
     max_connections: u32,
@@ -213,7 +213,6 @@ serde = { version = "x.y.z", features = ["derive"] }
 
 Para que un struct se use como configuración personalizada, debe derivar o implementar los siguientes traits.
 
-- `Debug`
 - `Clone`
 - `Deserialize`
 
@@ -227,7 +226,7 @@ Una sección es opcional cuando se declara con `required = false` y el tipo impl
 
 ```rust
 #[config(key = "cache", required = false)]
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct CacheConfig {
     pub url: String,
 }
@@ -363,4 +362,4 @@ Puedes encontrar ejemplos de configuración específica para cada tipo de aplica
 - [Configuración de una aplicación Socket.IO](/es/dev/practical-guides/socketio/configuration)
 - [Configuración de una aplicación gRPC](/es/dev/practical-guides/grpc/configuration)
 - [Configuración de eventos en memoria](/es/dev/practical-guides/events/memory/#configuracion)
-- [Configuración de eventos NATS](/es/dev/practical-guides/events/nats/#configuracion)
+- [Configuración de eventos NATS](/es/dev/practical-guides/events/nats/)

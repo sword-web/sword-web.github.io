@@ -7,7 +7,7 @@ aside: false
 
 # Programación
 
-Cada método de un controlador de jobs se programa con uno de tres atributos: `cron`, `repeated` u `once`. Puedes combinar tantos jobs como quieras en un mismo controlador.
+Cada método de un controlador de jobs se programa con uno de tres atributos: cron, repeated u once. Puedes combinar tantos jobs como quieras en un mismo controlador.
 
 ## Programaciones cron
 
@@ -57,6 +57,6 @@ async fn warm_up(&self, _: Uuid, _: JobScheduler) {
 
 ## Ejecución
 
-El scheduler de jobs es un engine de la aplicación, este arranca cuando se llama a `Application::run` y corre junto al resto de engines (Web, Socket.IO, Events o gRPC).
+El scheduler de jobs es un engine de la aplicación. Arranca cuando se llama a `Application::run` y corre junto al resto de engines (Web, Socket.IO, Events o gRPC).
 
 El ejemplo `jobs` incluye las tres programaciones en [GitHub](https://github.com/sword-web/sword/tree/main/examples/jobs).

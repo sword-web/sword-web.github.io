@@ -197,9 +197,9 @@ async fn create_user(&self, req: Request) -> WebResult {
 
 ### Automatic response conversion with 'WebResult'
 
-Route macros (`#[get]`, `#[post]`, etc.) detect the generic type `T` of `WebResult<T>` and wrap it automatically in a `JsonResponse`.
+Route macros (`#[get]`, `#[post]`, etc.) detect the generic type of `WebResult<T>`. The value is wrapped automatically in a `JsonResponse`.
 
-The status code is chosen according to the route's HTTP method: `POST` responds with `201 Created`, while the rest of the methods respond with `200 OK`.
+The status code is chosen according to the route's HTTP method. `POST` routes respond with `201 Created`; the rest, with `200 OK`.
 
 #### GET example (200)
 
@@ -270,7 +270,7 @@ async fn create_user(&self) -> WebResult<CreateUserResponse> {
 
 ## Downloads and inline content with 'File'
 
-`JsonResponse` covers JSON responses, but sometimes you need to return files. For that, Sword exposes `File`, a builder that constructs download or inline display responses depending on the `ContentDisposition` you use. By default, `File` behaves as a download (`ContentDisposition::Attachment`) with a `Content-Type` of `application/octet-stream`.
+`JsonResponse` covers JSON responses, but sometimes you need to return files. For that, Sword exposes `File`, a builder that constructs download or inline display responses depending on the `ContentDisposition` you use. By default it behaves as a download: `ContentDisposition::Attachment` with a `Content-Type` of `application/octet-stream`.
 
 A typical download endpoint looks like this:
 
@@ -289,7 +289,7 @@ async fn download_report(&self) -> File {
 }
 ```
 
-The `bytes()` method takes the file content, `content_type()` sets its `Content-Type`, and `filename()` the name used in the `Content-Disposition` header.
+The `bytes()` method takes the file content. Then `content_type()` sets the MIME type and `filename()` the name used in the `Content-Disposition` header.
 
 If instead of downloading you want the browser to display the file directly (for example, a PDF or an image), use `inline()`:
 
@@ -301,7 +301,7 @@ File::new()
     .inline()
 ```
 
-You can also add custom headers with `header(...)`. And since `File` implements `IntoResponse`, you can return it directly or inside a `WebResult<File>`.
+You can also add custom headers with `header(...)`. And since File implements `IntoResponse`, you can return it directly or inside a `WebResult<File>`.
 
 ## HTTP redirects with 'Redirect'
 

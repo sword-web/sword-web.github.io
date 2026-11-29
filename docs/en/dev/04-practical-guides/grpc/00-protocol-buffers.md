@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # gRPC Fundamentals & Contracts
 
-Sword uses `tonic` as the foundation for gRPC controllers. For that, `.proto` files define the contract of a gRPC service. They are not read at runtime, they are compiled and generate the Rust code for the service, the message types and, optionally, a descriptor for reflection.
+Sword uses `tonic` as the foundation for gRPC controllers. Contracts are written in `.proto` files, which are not read at runtime: they are compiled and generate the Rust code for the service, the message types and, optionally, a descriptor for reflection.
 
 ## Protocol Buffers
 
@@ -160,7 +160,7 @@ message UserItem {
 ```
 
 ```rust [generated.rs]
-pub struct User {
+pub struct UserItem {
     pub id: String,
     pub username: String,
     pub created_at: prost_types::Timestamp,
@@ -171,9 +171,14 @@ pub struct User {
 
 ## Compiling '.proto' files in 'build.rs'
 
-Any project using gRPC controllers needs a `build.rs` file that compiles the `.proto` files with `tonic_prost_build`.
+Any project using gRPC controllers needs a `build.rs` file that compiles the `.proto` files with `tonic_prost_build`, plus the matching build dependency.
 
 ::: code-group
+
+```toml [Cargo.toml]
+[build-dependencies]
+tonic-prost-build = { workspace = true }
+```
 
 ```rust [build.rs]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -194,6 +199,59 @@ When you compile a `.proto` file with `tonic-prost-build`, it generates:
 - A server to register the service (for example `UserGrpcServiceServer<T>`),
 - A client to invoke the service (for example `UserGrpcServiceClient<T>`),
 - Request/response types and enums defined in the contract.
+
+## Re-exporting the generated types
+
+The types generated after compilation must be imported using Tonic's `include_proto!` macro. However, that produces imports with submodules, which can be tedious, so it is recommended to declare a `proto` submodule per contract that calls `include_proto!` and re-exports the server and the client at a single level:
+
+::: code-group
+
+```rust [users/mod.rs]
+mod controller;
+mod dtos;
+mod entity;
+mod repository;
+mod service;
+
+pub mod proto {
+    tonic::include_proto!("users");
+
+    pub use user_grpc_service_server::*;
+}
+
+use sword::prelude::*;
+
+use self::controller::UsersController;
+
+pub use self::dtos::{CreateUserDto, UpdateUserDto};
+pub use self::entity::{User, UserView};
+pub use self::repository::UserRepository;
+pub use self::service::UserService;
+
+pub struct UsersModule;
+
+impl Module for UsersModule {
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<UserRepository>();
+        components.register::<UserService>();
+    }
+
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<UsersController>();
+    }
+}
+```
+
+```rust [users/controller.rs]
+use super::proto::*;
+
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
+pub struct UsersController;
+
+impl UserGrpcService for UsersController { ... }
+```
+
+:::
 
 ## Reflection
 

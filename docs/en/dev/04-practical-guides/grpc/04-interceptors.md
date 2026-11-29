@@ -34,8 +34,9 @@ impl OnRequest for AuthInterceptor {
 
 ```rust [controller.rs]
 use sword::prelude::*;
+use super::proto::*;
 
-#[controller(kind = Controller::Grpc, service = proto::user_service_server::UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 #[interceptor(AuthInterceptor)]
 struct UsersController;
 ```
@@ -84,8 +85,9 @@ impl OnRequestWithConfig<&'static str> for ApiKeyInterceptor {
 
 ```rust [controller.rs]
 use sword::prelude::*;
+use super::proto::*;
 
-#[controller(kind = Controller::Grpc, service = proto::user_service_server::UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 #[interceptor(ApiKeyInterceptor, config = "dev-key")]
 struct UsersController;
 ```

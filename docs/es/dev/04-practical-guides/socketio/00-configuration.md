@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Configuración
 
-Además de la configuración compartida, una aplicación Socket.IO añade la sección `[socketio]`. Como `socketio` depende de la feature `web`, también se aplica la sección `[web]` de la [guía web](/es/dev/practical-guides/web/configuration).
+Además de la configuración compartida, una aplicación Socket.IO añade la sección `[socketio]`. Esa feature depende de `web`, así que también se aplica la sección `[web]` de la [guía web](/es/dev/practical-guides/web/configuration).
 
 | Key                   | Tipo                    | Default                    | Descripción                                   |
 | --------------------- | ----------------------- | -------------------------- | --------------------------------------------- |

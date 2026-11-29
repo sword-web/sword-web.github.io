@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Fundamentos y contratos gRPC
 
-Sword usa `tonic` como base para los controladores gRPC. Para esto se utilizan archivos `.proto` que definen el contrato de un servicio gRPC, estos no se leen en runtime, se compilan y generan el código Rust del servicio, los tipos de mensaje y, opcionalmente, un descriptor para reflection.
+Sword usa `tonic` como base para los controladores gRPC. Los contratos se escriben en archivos `.proto`, que no se leen en runtime: se compilan y generan el código Rust del servicio, los tipos de mensaje y, opcionalmente, un descriptor para reflection.
 
 ## Protocol Buffers
 
@@ -166,7 +166,7 @@ message UserItem {
 ```
 
 ```rust [generated.rs]
-pub struct User {
+pub struct UserItem {
     pub id: String,
     pub username: String,
     pub created_at: prost_types::Timestamp,
@@ -177,9 +177,14 @@ pub struct User {
 
 ## Compilación de ficheros .proto en build.rs
 
-Todo proyecto que usa controladores gRPC necesita un archivo `build.rs` que compile los `.proto` con `tonic_prost_build`.
+Todo proyecto que usa controladores gRPC necesita un archivo `build.rs` que compile los `.proto` con `tonic_prost_build`, y la dependencia de build correspondiente.
 
 ::: code-group
+
+```toml [Cargo.toml]
+[build-dependencies]
+tonic-prost-build = { workspace = true }
+```
 
 ```rust [build.rs]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -200,6 +205,59 @@ Al compilar un archivo `.proto` con `tonic-prost-build`, se genera:
 - Un servidor para registrar el servicio (por ejemplo `UserGrpcServiceServer<T>`),
 - Un cliente para invocar el servicio (por ejemplo `UserGrpcServiceClient<T>`),
 - Tipos de solicitud/respuesta y enums definidos en el contrato.
+
+## Re-exportar los tipos generados
+
+Los tipos que se generan tras la compilación deben importarse utilizando la macro de Tonic `include_proto!`. Sin embargo, eso genera imports con submódulos, lo que puede resultar tedioso, por eso se recomienda declarar un submódulo `proto` por contrato que haga `include_proto!` y re-exporte el servidor y el cliente en un solo nivel:
+
+::: code-group
+
+```rust [users/mod.rs]
+mod controller;
+mod dtos;
+mod entity;
+mod repository;
+mod service;
+
+pub mod proto {
+    tonic::include_proto!("users");
+
+    pub use user_grpc_service_server::*;
+}
+
+use sword::prelude::*;
+
+use self::controller::UsersController;
+
+pub use self::dtos::{CreateUserDto, UpdateUserDto};
+pub use self::entity::{User, UserView};
+pub use self::repository::UserRepository;
+pub use self::service::UserService;
+
+pub struct UsersModule;
+
+impl Module for UsersModule {
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<UserRepository>();
+        components.register::<UserService>();
+    }
+
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<UsersController>();
+    }
+}
+```
+
+```rust [users/controller.rs]
+use super::proto::*;
+
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
+pub struct UsersController;
+
+impl UserGrpcService for UsersController { ... }
+```
+
+:::
 
 ## Reflection
 

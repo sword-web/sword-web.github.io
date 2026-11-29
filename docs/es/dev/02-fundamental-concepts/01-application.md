@@ -63,27 +63,6 @@ pub fn with_plugin<P: Plugin>(self) -> Self
 
 ---
 
-#### Construir desde una ruta de configuración personalizada
-
-Carga la configuración de la aplicación desde un fichero `.toml` ubicado en una ruta personalizada.
-
-```rust
-pub fn from_config_path<P: AsRef<Path>>(path: P)
-    -> Result<ApplicationBuilder, Error>
-```
-
----
-
-#### Construir desde una instancia de la estructura 'Config'
-
-Carga la configuración de la aplicación a partir de una instancia de `Config` creada manualmente.
-
-```rust
-pub fn from_config(config: Config) -> Result<ApplicationBuilder, Error>
-```
-
----
-
 #### Construir la aplicación
 
 Finaliza la construcción del `ApplicationBuilder` y retorna una instancia de `Application` lista para ejecutarse.
@@ -110,6 +89,26 @@ async fn main() -> Result<(), Error> {
 ```
 
 <ApiSection title="API Reference: Métodos y atributos de la estructura 'Application'">
+
+#### Construir desde una ruta de configuración personalizada
+
+Carga la configuración de la aplicación desde un fichero `.toml` ubicado en una ruta personalizada.
+
+```rust
+pub fn from_config_path<P: AsRef<Path>>(path: P) -> Result<ApplicationBuilder, Error>
+```
+
+---
+
+#### Construir desde una instancia de la estructura 'Config'
+
+Carga la configuración de la aplicación a partir de una instancia de `Config` creada manualmente.
+
+```rust
+pub fn from_config(config: Config) -> Result<ApplicationBuilder, Error>
+```
+
+---
 
 #### Iniciar la aplicación
 

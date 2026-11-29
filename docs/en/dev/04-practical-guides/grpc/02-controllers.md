@@ -18,7 +18,7 @@ use sword::prelude::*;
 
 use super::proto::*;
 
-#[controller(kind = Controller::Grpc, service = UserGrpcServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 pub struct UsersController;
 
 #[sword::grpc::async_trait]
@@ -62,13 +62,13 @@ message UserItem {
 #### The `#[controller]` Attribute
 
 ```rust
-#[controller(kind = Controller::Grpc, service = UserGrpcServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 ```
 
 **Parameters**
 
 - `kind = Controller::Grpc`: marks the struct as a gRPC controller.
-- `service = UserGrpcServiceServer`: the Tonic-generated server for the service it implements.
+- `server = UserGrpcServiceServer`: the Tonic-generated server for the service it implements.
 
 ---
 

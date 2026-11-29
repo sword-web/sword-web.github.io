@@ -157,7 +157,7 @@ JsonResponse::BadRequest()
 
 ### Errores automáticos desde 'Request'
 
-Muchos métodos de `Request` pueden retornar un error, si usas `?` en el método del controlador, el error se convertirá automáticamente en un `JsonResponse` con el código de estado correspondiente.
+Muchos métodos de `Request` pueden retornar un error. Si usas `?` en el método del controlador, el error se convertirá automáticamente en un `JsonResponse` con el código de estado correspondiente.
 
 #### Ejemplo
 
@@ -197,9 +197,9 @@ async fn create_user(&self, req: Request) -> WebResult {
 
 ### Auto conversión de respuesta con 'WebResult'
 
-Las macros de ruta (`#[get]`, `#[post]`, etc.) detectan el tipo genérico `T` de `WebResult<T>` y lo envuelven automáticamente en un `JsonResponse`.
+Las macros de ruta (`#[get]`, `#[post]`, etc.) detectan el tipo genérico de `WebResult<T>`. El valor se envuelve automáticamente en un `JsonResponse`.
 
-El código de estado se elige según el método HTTP de la ruta: `POST` responde con `201 Created`, mientras que el resto de métodos responden con `200 OK`.
+El código de estado se elige según el método HTTP de la ruta. Las rutas `POST` responden con `201 Created`; el resto, con `200 OK`.
 
 #### Ejemplo GET (200)
 
@@ -270,7 +270,7 @@ async fn create_user(&self) -> WebResult<CreateUserResponse> {
 
 ## Descargas y contenido inline con 'File'
 
-`JsonResponse` cubre las respuestas JSON, pero a veces necesitas devolver archivos. Para eso Sword expone `File`, un builder que construye respuestas de descarga o de visualización inline según la `ContentDisposition` que uses. Por defecto, `File` se comporta como una descarga (`ContentDisposition::Attachment`) con `Content-Type` `application/octet-stream`.
+`JsonResponse` cubre las respuestas JSON, pero a veces necesitas devolver archivos. Para eso Sword expone `File`, un builder que construye respuestas de descarga o de visualización inline según la `ContentDisposition` que uses. Por defecto se comporta como una descarga: `ContentDisposition::Attachment` con `Content-Type` `application/octet-stream`.
 
 Un endpoint de descarga típico se ve así:
 
@@ -289,7 +289,7 @@ async fn download_report(&self) -> File {
 }
 ```
 
-El método `bytes()` recibe el contenido del archivo, `content_type()` define su `Content-Type`, y `filename()` el nombre que llevará el header `Content-Disposition`.
+El método `bytes()` recibe el contenido del archivo. Luego `content_type()` define el tipo MIME y `filename()` el nombre que llevará el header `Content-Disposition`.
 
 Si en lugar de descargar quieres que el navegador muestre el archivo directamente (por ejemplo, un PDF o una imagen), usa `inline()`:
 
@@ -301,7 +301,7 @@ File::new()
     .inline()
 ```
 
-También puedes agregar headers personalizados con `header(...)`. Y como `File` implementa `IntoResponse`, puedes devolverlo directamente o dentro de un `WebResult<File>`.
+También puedes agregar headers personalizados con `header(...)`. Y como File implementa `IntoResponse`, puedes devolverlo directamente o dentro de un `WebResult<File>`.
 
 ## Redirecciones HTTP con 'Redirect'
 

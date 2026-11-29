@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Application Types
 
-In Sword, an application type is an execution engine that exposes an entry point for [controllers](../02-fundamental-concepts/04-controllers). Each type is enabled by a feature and can run alongside the others in the same application.
+In Sword, an application type is an execution engine that exposes an entry point for [controllers](../fundamental-concepts/controllers). Each type is enabled by a feature and can run alongside the others in the same application.
 
 Not every type talks to the outside world. Web, Socket.IO, gRPC, and NATS events handle external traffic, while Jobs and in-memory events do their work inside the process. All of them mount controllers as the entry point to your business logic.
 
@@ -27,10 +27,14 @@ You can build most of the patterns you would normally use in `axum`. To learn mo
 
 A web application can be extended with these features:
 
+- `web-compression`: Enables response compression.
+- `web-cors`: Enables CORS handling.
+- `web-helmet`: Enables security headers through `helmet`.
 - `web-multipart`: Enables support for `multipart/form-data` in HTTP controllers.
-- `web-validator`: Enables input data validation in web controllers with the `validator` crate.
-- `web-swagger-ui`: Enables Swagger UI to serve OpenAPI specifications.
 - `web-scalar-ui`: Enables Scalar UI to serve OpenAPI specifications.
+- `web-servedir`: Serves a static directory from the file system.
+- `web-swagger-ui`: Enables Swagger UI to serve OpenAPI specifications.
+- `web-validator`: Enables input data validation in web controllers with the `validator` crate.
 
 ## Socket.IO Application
 

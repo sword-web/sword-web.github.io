@@ -16,7 +16,7 @@ Each client is declared in a `[grpc.clients.<name>]` section:
 | --------- | --------------- | ------- | ------------------------- |
 | `url`     | `String`        | —       | Remote service address    |
 | `connect` | `eager \| lazy` | `lazy`  | Channel connection policy |
-| `timeout` | `TimeUnit`      | `5s`    | Per-request timeout       |
+| `timeout` | `TimeConfig`    | `5s`    | Per-request timeout       |
 
 ```toml
 [grpc.clients.users]
@@ -24,6 +24,40 @@ url = "http://users-service:50051"
 connect = "lazy"
 timeout = "5s"
 ```
+
+<ApiSection title="API Reference: Client configuration" :collapsed="false">
+
+#### The 'client' method
+
+```rust
+pub fn client(&self, name: &str) -> Option<&GrpcClientConfig>
+```
+
+**Returns**
+
+- The client configuration, or `None` if the `[grpc.clients.<name>]` section is not declared.
+
+**When to use it**
+
+- When a missing client is an expected case and you want to handle it without aborting.
+
+---
+
+#### The 'expect_client' method
+
+```rust
+pub fn expect_client(&self, name: &str) -> &GrpcClientConfig
+```
+
+**Returns**
+
+- The client configuration.
+
+**When to use it**
+
+- When the client is required: it panics if the `[grpc.clients.<name>]` section is not declared.
+
+</ApiSection>
 
 ## Registering in a module
 
@@ -42,7 +76,7 @@ impl Module for UsersModule {
             .await
             .expect("valid gRPC client channel");
 
-        providers.register(UserServiceClient::new(channel));
+        providers.register(UserGrpcServiceClient::new(channel));
     }
 }
 ```
@@ -54,9 +88,11 @@ The client is injected into any component:
 ```rust
 use std::sync::Arc;
 
+use sword::grpc::*;
+
 #[injectable]
 pub struct UsersService {
-    client: Arc<UserServiceClient<Channel>>,
+    client: Arc<UserGrpcServiceClient<Channel>>,
 }
 
 impl UsersService {
@@ -75,7 +111,3 @@ impl UsersService {
 
 - `lazy`: connects on first use and retries if the service is unavailable. This is the default.
 - `eager`: connects while the application starts and fails early if the service is down.
-
-## Errors
-
-`Channel::from_config` returns `GrpcClientError`, with the `MissingUrl`, `InvalidUrl` and `Connect` variants.

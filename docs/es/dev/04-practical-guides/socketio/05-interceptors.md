@@ -8,7 +8,7 @@ outline: [2, 3]
 
 En los controladores Socket.IO, los interceptores funcionan de manera diferente a los interceptores de controladores web. Esto se debe a que la naturaleza de las conexiones en tiempo real y el flujo de eventos difiere del flujo de solicitudes HTTP tradicionales.
 
-A diferencia de los interceptores de controladores web, el interceptor se ejecuta solo en el handshake inicial evento `connection`. Luego, cada evento bajo el namespace no ejecutará el interceptor.
+A diferencia de los interceptores de controladores web, el interceptor se ejecuta solo en el handshake inicial (el evento `connection`). Luego, cada evento bajo el namespace no ejecutará el interceptor.
 
 ## Interceptores tradicionales
 

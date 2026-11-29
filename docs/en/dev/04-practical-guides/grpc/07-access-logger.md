@@ -46,7 +46,7 @@ skip-paths = [
 | `status`     | gRPC status code, rendered from `Code` (for example `Ok`, `InvalidArgument`). |
 | `latency`    | Time spent handling the RPC, formatted from `Duration` (e.g. `1.234ms`).      |
 | `request_id` | `x-request-id` value, or `-` when the header is missing.                      |
-| `rpc`        | RPC path, for example `/users.UserService/GetUser`.                           |
+| `rpc`        | RPC path, for example `/users.UserGrpcService/GetUser`.                           |
 
 RPCs matching `skip-paths` are neither measured nor logged.
 

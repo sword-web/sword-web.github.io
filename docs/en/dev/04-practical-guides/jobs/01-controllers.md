@@ -20,11 +20,11 @@ Job controllers are enabled with the `jobs` feature:
 sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["jobs"] }
 ```
 
-Enabling this feature gives you the `sword::jobs::*` import as a prelude, which exposes the `cron`, `repeated`, and `once` attributes together with `Uuid` and `JobScheduler`.
+Enabling this feature gives you the `sword::jobs::*` import as a prelude. It exposes the cron, repeated, and once attributes together with `Uuid` and `JobScheduler`.
 
 ## Defining a job controller
 
-A job controller is a struct annotated with `#[controller(kind = Controller::JobHandler)]`. Unlike the other controller types, it takes no routing data (`path`, `namespace`, or `service`):
+A job controller is a struct annotated with `#[controller(kind = Controller::Jobs)]`. Unlike the other controller types, it takes no routing data (`path`, `namespace`, or `service`):
 
 ```rust
 use std::time::Duration;
@@ -32,7 +32,7 @@ use std::time::Duration;
 use sword::jobs::*;
 use sword::prelude::*;
 
-#[controller(kind = Controller::JobHandler)]
+#[controller(kind = Controller::Jobs)]
 pub struct CleanupJobs;
 
 impl CleanupJobs {
@@ -53,7 +53,7 @@ async fn job_name(&self, uuid: Uuid, scheduler: JobScheduler)
 
 - `&self`: the controller instance, so a job can use injected dependencies.
 - `uuid`: the unique id of the running job.
-- `scheduler`: the running `JobScheduler`, useful to inspect the job or query its next tick.
+- `scheduler`: the running JobScheduler, useful to inspect the job or query its next tick.
 
 The attribute macro validates this signature at compile time and reports a clear error when it does not match.
 
@@ -70,7 +70,7 @@ use sword::prelude::*;
 #[injectable]
 pub struct EmailService;
 
-#[controller(kind = Controller::JobHandler)]
+#[controller(kind = Controller::Jobs)]
 pub struct NotificationJobs {
     email: Arc<EmailService>,
 }

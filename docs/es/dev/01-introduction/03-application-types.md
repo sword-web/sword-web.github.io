@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Tipos de aplicación
 
-En Sword, un tipo de aplicación es un motor de ejecución que expone un mecanismo de entrada para los [controladores](../02-fundamental-concepts/04-controllers). Cada tipo se habilita con una feature y puede convivir con los demás en la misma aplicación.
+En Sword, un tipo de aplicación es un motor de ejecución que expone un mecanismo de entrada para los [controladores](../fundamental-concepts/controllers). Cada tipo se habilita con una feature y puede convivir con los demás en la misma aplicación.
 
 No todos los tipos implican comunicación con el exterior. Algunos reciben tráfico externo (Web, Socket.IO, gRPC, Eventos NATs) mientras que otros procesan trabajo dentro del proceso, como las tareas programadas (Jobs) o los eventos en memoria. Lo que comparten es que todos montan controladores como punto de entrada a la lógica de negocio.
 
@@ -27,10 +27,14 @@ En este tipo de aplicación puedes desarrollar e implementar la gran mayoría de
 
 Una aplicación web puede ser complementada con estas features:
 
+- `web-compression`: Habilita compresión de respuestas.
+- `web-cors`: Habilita manejo de CORS.
+- `web-helmet`: Habilita headers de seguridad mediante `helmet`.
 - `web-multipart`: Habilita soporte para `multipart/form-data` en controladores HTTP.
-- `web-validator`: Habilita validación de datos de entrada en controladores web de la mano del crate `validator`.
-- `web-swagger-ui`: Habilita Swagger UI para servir especificaciones OpenAPI.
 - `web-scalar-ui`: Habilita Scalar UI para servir especificaciones OpenAPI.
+- `web-servedir`: Sirve un directorio estático desde el sistema de archivos.
+- `web-swagger-ui`: Habilita Swagger UI para servir especificaciones OpenAPI.
+- `web-validator`: Habilita validación de datos de entrada en controladores web de la mano del crate `validator`.
 
 ## Aplicación Socket.IO
 

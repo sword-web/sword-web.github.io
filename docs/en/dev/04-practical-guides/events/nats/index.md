@@ -28,10 +28,10 @@ Configure the server in the `[events.nats]` section:
 | -------------------------- | -------- | ----------------------- | ---------------------------------------------------------- |
 | `url`                      | `String` | `nats://127.0.0.1:4222` | NATS server address (must not be empty)                    |
 | `handler_timeout_ms`       | `u64`    | inherits `[events]`     | Overrides the handler timeout for this transport           |
-| `connection_timeout_ms`    | `u64`    | `5000`                  | Time allowed for a single connection attempt               |
+| `connection_timeout_ms`    | `u64`    | client default           | Time allowed for a single connection attempt               |
 | `retry_on_initial_connect` | `bool`   | `false`                 | Keeps retrying when the first connection at startup fails  |
 | `max_reconnects`           | `usize`  | unlimited               | Attempts before giving up                                  |
-| `subscription_capacity`    | `usize`  | `65536`                 | Messages buffered per subscription before they are dropped |
+| `subscription_capacity`    | `usize`  | client default           | Messages buffered per subscription before they are dropped |
 
 ```toml
 [events.nats]
@@ -40,7 +40,7 @@ url = "nats://127.0.0.1:4222"
 
 When `[events.nats]` is present, NATS must be available at startup. If the server does not respond, the application does not start. Enabling the feature without that section registers the publisher but does not open a connection.
 
-`retry_on_initial_connect` without `max_reconnects` retries forever. Set `max_reconnects` to bound startup.
+`retry_on_initial_connect` without `max_reconnects` retries forever. Set max_reconnects to bound startup.
 
 ## Authentication
 
@@ -152,7 +152,7 @@ pub struct OrderCreated {
 
 :::
 
-A successful `publish` only confirms that the event left your process. By default, Sword uses the NATS pub/sub model, which does not acknowledge receipt or guarantee that anyone read it. When it fails, the error says why:
+A successful publish only confirms that the event left your process. By default, Sword uses the NATS pub/sub model, which does not acknowledge receipt or guarantee that anyone read it. When it fails, the error says why:
 
 | Error          | When it appears                            | What to check                            |
 | -------------- | ------------------------------------------ | ---------------------------------------- |
@@ -203,11 +203,11 @@ By default, NATS delivers bytes to consumers. Sword is JSON-first, so event deco
 
 A wildcard lets a handler listen to a family of events without declaring each type. It is a NATS feature and Sword supports it in the subscription:
 
-- **Single-token wildcard (`*`)**: matches a single token. For example, a subject `order.*` receives `order.created` and `order.shipped`, but not `order.item.created` because the latter has three tokens.
+- **Single-token wildcard (`*`)**: matches a single token. For example, a subject `order.*` receives `order.created` and `order.shipped`. It does not receive `order.item.created`, because the latter has three tokens.
 
 - **Full wildcard (`>`)**: matches any number of tokens. For example, a subject `order.>` receives `order.created`, `order.shipped` and `order.item.created`.
 
-A handler subscribed to a subject with _wildcards_ can use a typed event. However, messages that do not match the type are discarded and information is lost. For this reason, using `&dyn Event` is ALWAYS recommended for this kind of handler.
+A handler subscribed to a subject with _wildcards_ can use a typed event. However, messages that do not match the type are discarded and information is lost. For this reason, using &dyn Event is ALWAYS recommended for this kind of handler.
 
 ```rust
 use sword::events::*;

@@ -135,3 +135,5 @@ En este caso se utiliza `expect` porque la configuración del plugin se espera o
 ## Distribución
 
 Es recomendable distribuir plugins de la forma _'one plugin per crate'_, es decir crear y publicar plugins con una funcionalidad puntual como un crate singular.
+
+Para ver implementaciones de referencia consulta el ejemplo [`plugins`](https://github.com/sword-web/sword/tree/main/examples/plugins) del repositorio.

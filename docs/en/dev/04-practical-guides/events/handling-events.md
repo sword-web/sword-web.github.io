@@ -80,7 +80,7 @@ pub struct OrderCreated {
 
 The macro implements `Event` for the struct and registers it, so the type can be published and decoded. Around the attribute:
 
-- Serialization is mandatory. The event is encoded with `serde_json`, so the type must implement `Serialize` and `Deserialize`.
+- Serialization is mandatory: the event is encoded with `serde_json`. The type must implement `Serialize` and `Deserialize`.
 
 - The key must be unique in the application. Registering two events with the same key fails when the application starts.
 
@@ -88,7 +88,7 @@ The macro implements `Event` for the struct and registers it, so the type can be
 
   `#`, `>`, `<`, `*`, `!`, `?`, `=`, `~`, `&`, `|`, `^`, `$`, `@`, `%`, `` ` ``, `\`, `/`, `{`, `}`, `[`, `]`, `(`, `)`, `,`.
 
-The macro implements the `Event` trait, which exposes the event key and its encoding:
+The macro implements the Event trait, which exposes the event key and its encoding:
 
 <ApiSection title="API Reference: Trait 'Event'" :collapsed="true">
 
@@ -169,7 +169,7 @@ impl OrderService {
 }
 ```
 
-Swap `MemoryEventPublisher` for `NatsEventPublisher` if you publish over NATS. Both implement the same trait:
+Swap MemoryEventPublisher for NatsEventPublisher if you publish over NATS. Both implement the same trait:
 
 <ApiSection title="API Reference: Trait 'EventPublish'" :collapsed="true">
 
@@ -184,7 +184,7 @@ fn publish(
 
 **Parameters**
 
-- `event`: the event to publish. It must implement `Event`.
+- `event`: the event to publish. It must implement Event.
 
 **Returns**
 
@@ -233,9 +233,9 @@ impl OrderEventsHandler {
 
 Each method annotated with `#[subscribe(key = "...")]` becomes a handler for an event with the given key.
 
-The `transport` attribute can be declared on the controller or on individual handlers, but not both. The rules are:
+The transport attribute can be declared on the controller or on individual handlers, but not both. The rules are:
 
-- Declared on the controller, every `#[subscribe]` in that controller uses that transport.
+- Declared on the controller, every #[subscribe] in that controller uses that transport.
 
 - Declared on a handler with `#[subscribe(key = "...", transport = ...)]`, only that handler uses it, and the controller must not declare one.
 

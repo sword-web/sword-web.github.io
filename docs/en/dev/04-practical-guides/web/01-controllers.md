@@ -76,7 +76,7 @@ This flow is explained in [Dependency Injection](/en/dev/fundamental-concepts/de
 
 ## Return Type
 
-Sword aims to simplify and standardize HTTP responses into a common JSON format, so the recommended return type is `JsonResponse` or `WebResult`, which is an alias for `Result<JsonResponse, JsonResponse>`.
+Sword aims to simplify and standardize HTTP responses into a common JSON format. That is why the recommended return type is `JsonResponse` or `WebResult`, an alias for `Result<JsonResponse, JsonResponse>`.
 
 You can also use `WebResult<JsonResponse>` explicitly for clarity:
 

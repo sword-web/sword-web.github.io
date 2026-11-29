@@ -16,7 +16,7 @@ Cada cliente se declara en una sección `[grpc.clients.<nombre>]`:
 | --------- | --------------- | ------- | ------------------------------ |
 | `url`     | `String`        | —       | Dirección del servicio remoto  |
 | `connect` | `eager \| lazy` | `lazy`  | Política de conexión del canal |
-| `timeout` | `TimeUnit`      | `5s`    | Tiempo máximo por solicitud    |
+| `timeout` | `TimeConfig`    | `5s`    | Tiempo máximo por solicitud    |
 
 ```toml
 [grpc.clients.users]
@@ -24,6 +24,40 @@ url = "http://users-service:50051"
 connect = "lazy"
 timeout = "5s"
 ```
+
+<ApiSection title="API Reference: Configuración de clientes" :collapsed="false">
+
+#### El método 'client'
+
+```rust
+pub fn client(&self, name: &str) -> Option<&GrpcClientConfig>
+```
+
+**Retorna**
+
+- La configuración del cliente, o `None` si la sección `[grpc.clients.<name>]` no está declarada.
+
+**Cuándo usarlo**
+
+- Cuando la ausencia del cliente sea un caso previsto y quieras tratarlo sin abortar.
+
+---
+
+#### El método 'expect_client'
+
+```rust
+pub fn expect_client(&self, name: &str) -> &GrpcClientConfig
+```
+
+**Retorna**
+
+- La configuración del cliente.
+
+**Cuándo usarlo**
+
+- Cuando el cliente sea obligatorio: lanza un `panic!` si la sección `[grpc.clients.<name>]` no está declarada.
+
+</ApiSection>
 
 ## Registro en un módulo
 
@@ -42,7 +76,7 @@ impl Module for UsersModule {
             .await
             .expect("valid gRPC client channel");
 
-        providers.register(UserServiceClient::new(channel));
+        providers.register(UserGrpcServiceClient::new(channel));
     }
 }
 ```
@@ -52,9 +86,13 @@ impl Module for UsersModule {
 El cliente llega por inyección a cualquier componente:
 
 ```rust
+use std::sync::Arc;
+
+use sword::grpc::*;
+
 #[injectable]
 pub struct UsersService {
-    client: Arc<UserServiceClient<Channel>>,
+    client: Arc<UserGrpcServiceClient<Channel>>,
 }
 
 impl UsersService {
@@ -73,7 +111,3 @@ impl UsersService {
 
 - `lazy`: conecta en el primer uso y reintenta si el servicio no está disponible. Es el valor por defecto.
 - `eager`: conecta al arrancar la aplicación y falla temprano si el servicio está caído.
-
-## Errores
-
-`Channel::from_config` devuelve `GrpcClientError`, con las variantes `MissingUrl`, `InvalidUrl` y `Connect`.

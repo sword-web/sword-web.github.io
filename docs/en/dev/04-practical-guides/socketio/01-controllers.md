@@ -49,4 +49,4 @@ impl ChatController {
 
 ### Custom events
 
-You can define custom events using the `#[on("event_name")]` attribute, where `event_name` is the name of the event you want to handle.
+You can define custom events using the `#[on("event_name")]` attribute, where event_name is the name of the event you want to handle.

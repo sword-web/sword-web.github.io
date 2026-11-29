@@ -67,7 +67,7 @@ Routes using `StreamRequest` cannot be combined with Sword interceptors defined 
 
 Server-Sent Events (SSE) is a server push technology that lets a client receive automatic updates from the server over an HTTP connection.
 
-In Sword it is declared with the `#[sse]` attribute. The handler returns an `Sse` wrapping a stream of events, and the route is served over `GET` with a `text/event-stream` content type.
+In Sword it is declared with the `#[sse]` attribute. The handler returns an `Sse` wrapping a stream of events. The route is served over `GET` with a `text/event-stream` content type.
 
 ```rust
 use std::time::Duration;
@@ -97,7 +97,7 @@ impl SseController {
 }
 ```
 
-The stream is built with the `stream!` macro. Each `yield` produces an event that is sent to the client. `Event::default()` creates an event, `.event(name)` defines its type and `.data(value)` its content.
+The stream is built with the `stream!` macro, and each `yield` produces an event that is sent to the client. `Event::default()` creates the event. Then `.event(name)` defines its type and `.data(value)` its content.
 
 The return type **MUST** be `Sse<impl EventStream + use<>>`, which avoids having to name the concrete stream type.
 

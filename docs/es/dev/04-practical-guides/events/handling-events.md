@@ -20,7 +20,7 @@ Esta página cubre el modelo compartido y cómo elegir un transporte.
 
 ## Cómo fluye un evento
 
-Un evento es una struct con una key que identifica al evento. Publicarlo envía el valor a través del transporte seleccionado, de existir handlers suscritos a esa key serán invocados con el valor del evento.
+Un evento es una struct con una key que identifica al evento. Publicarlo envía el valor a través del transporte seleccionado. Si existen handlers suscritos a esa key, se invocan con el valor del evento.
 
 <EventFlowDiagram />
 
@@ -47,7 +47,7 @@ Una aplicación puede usar ambos transportes, pero cada handler solo puede usar 
 
 ## Concurrencia y número máximo de handlers
 
-Los handlers se ejecutan de forma concurrente, para evitar que la cantidad crezca en exceso se provee un atributo de configuración para ello:
+Los handlers se ejecutan de forma concurrente. Para evitar que la cantidad crezca en exceso, se provee un atributo de configuración:
 
 | Key                  | Tipo    | Default | Descripción                                              |
 | -------------------- | ------- | ------- | -------------------------------------------------------- |
@@ -80,7 +80,7 @@ pub struct OrderCreated {
 
 La macro implementa `Event` para la struct y la registra, así el tipo se puede publicar y decodificar. Alrededor del atributo:
 
-- La serialización es obligatoria. El evento se codifica con `serde_json`, así que el tipo debe implementar `Serialize` y `Deserialize`.
+- La serialización es obligatoria: el evento se codifica con `serde_json`. El tipo debe implementar `Serialize` y `Deserialize`.
 
 - La key debe ser única en la aplicación. Registrar dos eventos con la misma key falla en el inicio de la aplicación.
 
@@ -88,7 +88,7 @@ La macro implementa `Event` para la struct y la registra, así el tipo se puede 
 
   `#`, `>`, `<`, `*`, `!`, `?`, `=`, `~`, `&`, `|`, `^`, `$`, `@`, `%`, `` ` ``, `\`, `/`, `{`, `}`, `[`, `]`, `(`, `)`, `,`.
 
-La macro implementa el trait `Event`, que expone la key y la codificación del evento:
+La macro implementa el trait Event, que expone la key y la codificación del evento:
 
 <ApiSection title="API Reference: Trait 'Event'" :collapsed="true">
 
@@ -169,7 +169,7 @@ impl OrderService {
 }
 ```
 
-Cambia `MemoryEventPublisher` por `NatsEventPublisher` si publicas por NATS. Ambos implementan el mismo trait:
+Cambia MemoryEventPublisher por NatsEventPublisher si publicas por NATS. Ambos implementan el mismo trait:
 
 <ApiSection title="API Reference: Trait 'EventPublish'" :collapsed="true">
 
@@ -184,7 +184,7 @@ fn publish(
 
 **Parámetros**
 
-- `event`: el evento a publicar. Debe implementar `Event`.
+- `event`: el evento a publicar. Debe implementar Event.
 
 **Retorna**
 
@@ -233,9 +233,9 @@ impl OrderEventsHandler {
 
 Cada método anotado con `#[subscribe(key = "...")]` se convierte en un handler para un evento con la key indicada.
 
-El atributo `transport` se puede declarar en el controlador o en handlers individuales, pero no en ambos. Las reglas son:
+El atributo transport se puede declarar en el controlador o en handlers individuales, pero no en ambos. Las reglas son:
 
-- Declarado en el controlador, todos los `#[subscribe]` de ese controlador usan ese transporte.
+- Declarado en el controlador, todos los #[subscribe] de ese controlador usan ese transporte.
 
 - Declarado en un handler con `#[subscribe(key = "...", transport = ...)]`, solo ese handler lo usa, y el controlador no debe declarar uno.
 
