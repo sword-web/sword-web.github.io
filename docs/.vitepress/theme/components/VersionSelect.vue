@@ -9,6 +9,7 @@ type Version = {
 }
 
 const versions: Version[] = [
+	{ value: "0.7", label: "0.7" },
 	{ value: "0.6", label: "0.6" },
 	{ value: "dev", label: "dev (next)" },
 ]
@@ -21,7 +22,7 @@ const root = ref<HTMLElement | null>(null)
 
 const current = computed(() => {
 	const segments = route.path.split("/").filter(Boolean)
-	return segments[1] ?? "0.6"
+	return segments[1] ?? "0.7"
 })
 
 const currentLocale = computed(() => (route.path.startsWith("/es/") ? "es" : "en"))

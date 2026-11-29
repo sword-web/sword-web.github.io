@@ -2,9 +2,9 @@ import { defineConfig, type DefaultTheme } from "vitepress"
 
 type Locale = "en" | "es"
 
-const stableVersion = "0.6"
+const stableVersion = "0.7"
 const devVersion = "dev"
-const versions = [stableVersion, devVersion]
+const versions = [stableVersion, "0.6", devVersion]
 
 type PageNode = {
 	key: string
@@ -42,7 +42,7 @@ const sidebarTree: PageNode[] = [
 			{
 				key: "plugins",
 				path: "fundamental-concepts/plugins",
-				versions: ["dev"],
+				versions: ["0.7", "dev"],
 			},
 			{ key: "controllers", path: "fundamental-concepts/controllers" },
 			{
@@ -112,7 +112,7 @@ const sidebarTree: PageNode[] = [
 					{
 						key: "web-layers",
 						path: "practical-guides/web/layers",
-						versions: ["dev"],
+						versions: ["0.7", "dev"],
 					},
 				],
 			},
@@ -430,10 +430,10 @@ export default defineConfig({
 					dark: "/logo-new.png",
 					light: "/logo-new-dark.png",
 				},
-				logoLink: { link: "/en/0.6/" },
-				notFound: { link: "/en/0.6/" },
+				logoLink: { link: "/en/0.7/" },
+				notFound: { link: "/en/0.7/" },
 				nav: [
-					{ text: "Home", link: "/en/0.6/" },
+					{ text: "Home", link: "/en/0.7/" },
 					{
 						text: "Examples",
 						link: "https://github.com/sword-web/sword/tree/main/examples",
@@ -451,10 +451,10 @@ export default defineConfig({
 					dark: "/logo-new.png",
 					light: "/logo-new-dark.png",
 				},
-				logoLink: { link: "/es/0.6/" },
-				notFound: { link: "/es/0.6/" },
+				logoLink: { link: "/es/0.7/" },
+				notFound: { link: "/es/0.7/" },
 				nav: [
-					{ text: "Inicio", link: "/es/0.6/" },
+					{ text: "Inicio", link: "/es/0.7/" },
 					{
 						text: "Ejemplos",
 						link: "https://github.com/sword-web/sword/tree/main/examples",
