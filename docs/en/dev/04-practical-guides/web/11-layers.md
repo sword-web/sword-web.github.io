@@ -85,7 +85,7 @@ Helmet adds security headers to responses. It is enabled with the `web-helmet` f
 
 ```toml
 [dependencies]
-sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web-helmet"] }
+sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web", "web-helmet"] }
 ```
 
 ```rust
@@ -116,7 +116,7 @@ request-timeout = { enabled = true, timeout = "30s" }
 
 Cookies are read on every request. The access logger records every request, and the request ID assigns an identifier to correlate logs.
 
-The logger is configured in `[web.logger]`. [See access logger](./access-logger)
+The logger is configured in `[web.logger]`. [See access logger](/en/dev/practical-guides/web/access-logger)
 
 ## Custom layers
 

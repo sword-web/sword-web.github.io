@@ -88,7 +88,7 @@ Application::builder()?
     .build()?;
 ```
 
-A plugin also registers providers. The container treats them like module providers, and the registration order decides which one prevails. [Learn more](./plugins.md)
+A plugin also registers providers. The container treats them like module providers, and the registration order decides which one prevails. [Learn more](./plugins)
 
 ## Components
 

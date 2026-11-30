@@ -16,7 +16,7 @@ El trait `Module` define estos tres métodos, todos con implementación por defe
 
 #### Registro de controladores
 
-Registra los controladores definidos en la aplicación, ya sean Web, Socket.IO, gRPC, Events o Jobs. [Ver más](./controllers.md)
+Registra los controladores definidos en la aplicación, ya sean Web, Socket.IO, gRPC, Events o Jobs. [Ver más](./controllers)
 
 ```rust
 fn register_controllers(controllers: &ControllerRegistry) {}
@@ -38,7 +38,7 @@ fn register_controllers(controllers: &ControllerRegistry) {
 
 #### Registro de componentes
 
-Registra estructuras inyectables que el contenedor de dependencias construye automáticamente. [Ver más](./dependency-injection.md)
+Registra estructuras inyectables que el contenedor de dependencias construye automáticamente. [Ver más](./dependency-injection)
 
 ```rust
 fn register_components(components: &ComponentRegistry)
@@ -61,7 +61,7 @@ fn register_components(components: &ComponentRegistry) {
 
 #### Registro de proveedores
 
-Registra estructuras inyectables con construcción manual denominadas 'proveedores', normalmente conexiones o clientes externos como bases de datos, cachés o servicios remotos. [Ver más](./dependency-injection.md)
+Registra estructuras inyectables con construcción manual denominadas 'proveedores', normalmente conexiones o clientes externos como bases de datos, cachés o servicios remotos. [Ver más](./dependency-injection)
 
 ```rust
 async fn register_providers(config: &Config, providers: &ProviderRegistry)
@@ -156,4 +156,4 @@ async fn main() -> Result<(), Error> {
 
 Un plugin registra proveedores y componentes como un módulo, pero se distribuye como crate reutilizable y no registra controladores. Los módulos pertenecen a la aplicación y pueden registrar controladores.
 
-Ambos comparten el contenedor, y el orden de registro define la precedencia. [Ver más](./plugins.md)
+Ambos comparten el contenedor, y el orden de registro define la precedencia. [Ver más](./plugins)

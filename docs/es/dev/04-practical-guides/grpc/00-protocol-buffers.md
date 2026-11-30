@@ -222,6 +222,7 @@ mod service;
 pub mod proto {
     tonic::include_proto!("users");
 
+    pub use user_grpc_service_client::*;
     pub use user_grpc_service_server::*;
 }
 

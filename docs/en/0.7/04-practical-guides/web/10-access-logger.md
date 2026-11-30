@@ -29,14 +29,14 @@ log-query = false
 
 ## Levels
 
-- `info` logs every request at `INFO` regardless of the status.
+- `info` logs every request at `info` regardless of the status.
 - `auto` picks the level from the response status.
 
 | Status        | Level   |
 | ------------- | ------- |
-| `2xx` / `3xx` | `INFO`  |
-| `4xx`         | `WARN`  |
-| `5xx`         | `ERROR` |
+| `2xx` / `3xx` | `info`  |
+| `4xx`         | `warn`  |
+| `5xx`         | `error` |
 
 ## Log fields
 

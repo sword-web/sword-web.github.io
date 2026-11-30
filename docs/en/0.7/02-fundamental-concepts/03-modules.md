@@ -16,7 +16,7 @@ The `Module` trait defines three methods, all with an empty default implementati
 
 #### Registering controllers
 
-Registers the controllers defined in the application, whether Web, Socket.IO, gRPC, Events, or Jobs. [Learn more](./controllers.md)
+Registers the controllers defined in the application, whether Web, Socket.IO, gRPC, Events, or Jobs. [Learn more](./controllers)
 
 ```rust
 fn register_controllers(controllers: &ControllerRegistry) {}
@@ -38,7 +38,7 @@ fn register_controllers(controllers: &ControllerRegistry) {
 
 #### Registering components
 
-Registers injectable structs that the dependency container builds automatically. [Learn more](./dependency-injection.md)
+Registers injectable structs that the dependency container builds automatically. [Learn more](./dependency-injection)
 
 ```rust
 fn register_components(components: &ComponentRegistry)
@@ -61,7 +61,7 @@ fn register_components(components: &ComponentRegistry) {
 
 #### Registering providers
 
-Registers injectable structs that are built manually, called 'providers'. They are usually external connections or clients such as databases, caches, or remote services. [Learn more](./dependency-injection.md)
+Registers injectable structs that are built manually, called 'providers'. They are usually external connections or clients such as databases, caches, or remote services. [Learn more](./dependency-injection)
 
 ```rust
 async fn register_providers(config: &Config, providers: &ProviderRegistry)
@@ -156,4 +156,4 @@ async fn main() -> Result<(), Error> {
 
 A plugin registers providers and components like a module, but it is distributed as a reusable crate and does not register controllers. Modules belong to the application and can register controllers.
 
-Both share the container, and the registration order defines precedence. [Learn more](./plugins.md)
+Both share the container, and the registration order defines precedence. [Learn more](./plugins)

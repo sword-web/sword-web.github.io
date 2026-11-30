@@ -24,7 +24,7 @@ Habilitando esta feature puedes usar el import `sword::jobs::*` como prelude. Ex
 
 ## Definir un controlador de jobs
 
-Un controlador de jobs es una estructura anotada con `#[controller(kind = Controller::Jobs)]`. A diferencia de los demás tipos de controlador, no recibe datos de enrutamiento (`path`, `namespace` ni `service`):
+Un controlador de jobs es una estructura anotada con `#[controller(kind = Controller::Jobs)]`. A diferencia de los demás tipos de controlador, no recibe datos de enrutamiento (`path`, `namespace` ni `server`):
 
 ```rust
 use std::time::Duration;

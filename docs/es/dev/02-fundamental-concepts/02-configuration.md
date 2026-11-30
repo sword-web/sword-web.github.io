@@ -257,7 +257,7 @@ pub struct CacheService {
 }
 ```
 
-Las secciones opcionales son habituales en plugins y en integraciones que la aplicación puede no usar. [Ver más](./plugins.md)
+Las secciones opcionales son habituales en plugins y en integraciones que la aplicación puede no usar. [Ver más](./plugins)
 
 ## Validación
 

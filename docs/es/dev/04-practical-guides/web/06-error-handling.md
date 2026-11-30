@@ -42,7 +42,7 @@ Como habrás visto, es necesario implementar `thiserror::Error` para que la macr
 
 Otro aspecto interesante de HttpError es que permite habilitar tracing para cada variante mediante el atributo `#[tracing(nivel)]`. Esto genera logs estructurados con información del error y los campos de la variante.
 
-Niveles validos: `trace`, `debug`, `info`, `warn`, `error`.
+Niveles válidos: `trace`, `debug`, `info`, `warn`, `error`.
 
 Por ejemplo, para `UserError::Conflict` con `#[tracing(error)]`:
 

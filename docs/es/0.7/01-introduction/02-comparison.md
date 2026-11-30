@@ -16,7 +16,7 @@ Sword, Summer y Loco permiten construir aplicaciones y servicios en Rust con est
 | Eventos                        | En memoria y NATS, misma API                                  | sea-streamer                                                  | —              |
 | Jobs                           | tokio-cron-scheduler                                          | apalis y tokio-cron-scheduler                                 | loco scheduler |
 | Inyección de dependencias      | Proveedores y componentes                                     | Componentes                                                   | AppContext     |
-| Mismo modelo entre transportes | Controladores, módulos e ID compartidos por todos los motores | Plugins con ID mientras la API de controladores es por plugin | Solo web       |
+| Mismo modelo entre transportes | Controladores, módulos e ID compartidos por todos los engines | Plugins con ID mientras la API de controladores es por plugin | Solo web       |
 | Middleware                     | Interceptores y layers de Tower unificados                    | tower-http y plugins                                          | tower-http     |
 | Configuración                  | TOML                                                          | TOML                                                          | YAML           |
 | OpenAPI                        | utoipa, Swagger UI y Scalar                                   | aide                                                          | —              |

@@ -8,7 +8,7 @@ keywords:
 
 # OpenAPI
 
-Puedes servir especificaciones OpenAPI y montar una interfaz de referencia interactiva con **cero código**, solo habilita un feature y agrega la configuración. Puedes elegir entre Swagger UI y Scalar.
+Puedes servir especificaciones OpenAPI y montar una interfaz de referencia interactiva con **cero código**, solo habilita una feature y agrega la configuración. Puedes elegir entre Swagger UI y Scalar.
 
 ## Configuración
 

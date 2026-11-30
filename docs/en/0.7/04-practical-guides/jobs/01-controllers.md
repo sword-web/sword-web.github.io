@@ -24,7 +24,7 @@ Enabling this feature gives you the `sword::jobs::*` import as a prelude. It exp
 
 ## Defining a job controller
 
-A job controller is a struct annotated with `#[controller(kind = Controller::Jobs)]`. Unlike the other controller types, it takes no routing data (`path`, `namespace`, or `service`):
+A job controller is a struct annotated with `#[controller(kind = Controller::Jobs)]`. Unlike the other controller types, it takes no routing data (`path`, `namespace`, or `server`):
 
 ```rust
 use std::time::Duration;

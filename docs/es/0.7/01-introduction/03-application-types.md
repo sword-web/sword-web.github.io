@@ -6,11 +6,11 @@ outline: [2, 3]
 
 # Tipos de aplicación
 
-En Sword, un tipo de aplicación es un motor de ejecución que expone un mecanismo de entrada para los [controladores](../fundamental-concepts/controllers). Cada tipo se habilita con una feature y puede convivir con los demás en la misma aplicación.
+En Sword, un tipo de aplicación es un engine de ejecución que expone un mecanismo de entrada para los [controladores](../fundamental-concepts/controllers). Cada tipo se habilita con una feature y puede convivir con los demás en la misma aplicación.
 
-No todos los tipos implican comunicación con el exterior. Algunos reciben tráfico externo (Web, Socket.IO, gRPC, Eventos NATs) mientras que otros procesan trabajo dentro del proceso, como las tareas programadas (Jobs) o los eventos en memoria. Lo que comparten es que todos montan controladores como punto de entrada a la lógica de negocio.
+No todos los tipos implican comunicación con el exterior. Algunos reciben tráfico externo (Web, Socket.IO, gRPC, Eventos NATS) mientras que otros procesan trabajo dentro del proceso, como las tareas programadas (Jobs) o los eventos en memoria. Lo que comparten es que todos montan controladores como punto de entrada a la lógica de negocio.
 
-Además, cada tipo de aplicación (bajo un feature) puede ser complementada con otras features que habilitan funcionalidades adicionales en su contexto.
+Además, cada tipo de aplicación (bajo una feature) puede ser complementada con otras features que habilitan funcionalidades adicionales en su contexto.
 
 ## Aplicación Web
 
@@ -54,7 +54,7 @@ Dado que `socketioxide` requiere del router de `axum`, la feature `web` se habil
 Habilitando esta feature puedes usar el import `sword::socketio::*` como prelude. Para conocer más sobre este tipo de aplicación ve a _Guías Prácticas > Socket.IO_.
 
 :::warning
-De momento solo es posible usar el `Adapter Local` de `socketioxide` en sword.
+De momento solo es posible usar el `Adapter Local` de `socketioxide` en Sword.
 
 [Ver Documentación](https://docs.rs/socketioxide/latest/socketioxide/#adapters)
 :::

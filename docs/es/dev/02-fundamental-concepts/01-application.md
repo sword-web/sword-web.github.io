@@ -155,7 +155,7 @@ let router = app.router();
 
 ---
 
-#### Añadir capas al router
+#### Añadir layers al router
 
 Recibe el router antes de que se le adjunte el estado y devuelve el router modificado. Sirve para añadir layers de Tower, servicios o fallbacks.
 
@@ -180,7 +180,7 @@ let app = Application::builder()?
     .with_router(|router| router.layer(cors_layer));
 ```
 
-Estas capas envuelven todo lo que aplica el framework, así que se ejecutan primero en la request y últimas en la respuesta. [Ver más](/es/dev/practical-guides/web/layers)
+Estas layers envuelven todo lo que aplica el framework, así que se ejecutan primero en la request y últimas en la respuesta. [Ver más](/es/dev/practical-guides/web/layers)
 
 </ApiSection>
 

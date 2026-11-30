@@ -39,7 +39,7 @@ fn name() -> &'static str {
 
 #### Registering components
 
-Registers injectable structs that the dependency container builds automatically. [Learn more](./dependency-injection.md)
+Registers injectable structs that the dependency container builds automatically. [Learn more](./dependency-injection)
 
 ```rust
 fn register_components(components: &ComponentRegistry)
@@ -61,7 +61,7 @@ fn register_components(components: &ComponentRegistry) {
 
 #### Registering providers
 
-Registers injectable structs that are built manually, usually connections or external clients. It is asynchronous because it usually opens connections. [Learn more](./dependency-injection.md)
+Registers injectable structs that are built manually, usually connections or external clients. It is asynchronous because it usually opens connections. [Learn more](./dependency-injection)
 
 ```rust
 async fn register_providers(config: &Config, providers: &ProviderRegistry)
@@ -130,7 +130,7 @@ async fn register_providers(config: &Config, providers: &ProviderRegistry) {
 }
 ```
 
-In this case `expect` is used because the plugin configuration is required. [Learn more in the 'Configuration' section](./configuration.md#optional-configuration)
+In this case `expect` is used because the plugin configuration is required. [Learn more in the 'Configuration' section](./configuration#optional-configuration)
 
 ## Distribution
 

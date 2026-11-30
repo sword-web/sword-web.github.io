@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Controladores gRPC
 
-En Sword, un controlador gRPC es una estructura que implementa un trait generada por `tonic` a partir de un archivo `.proto`. Este trait define los métodos gRPC que el controlador debe implementar.
+En Sword, un controlador gRPC es una estructura que implementa un trait generado por `tonic` a partir de un archivo `.proto`. Este trait define los métodos gRPC que el controlador debe implementar.
 
 ## Definir un controlador
 

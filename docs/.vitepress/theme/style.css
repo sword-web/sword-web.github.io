@@ -68,10 +68,10 @@
 .dark {
 	--sw-brand-soft: rgba(91, 142, 247, 0.16);
 
-	--vp-c-bg: #1a1a1a;
-	--vp-c-bg-alt: #222222;
-	--vp-c-bg-elv: #262626;
-	--vp-c-bg-soft: #202020;
+	--vp-c-bg: #161616;
+	--vp-c-bg-alt: #1e1e1e;
+	--vp-c-bg-elv: #222222;
+	--vp-c-bg-soft: #1c1c1c;
 
 	--vp-c-divider: #343434;
 	--vp-c-gutter: #2a2a2a;
@@ -191,16 +191,8 @@
 	}
 }
 
-.VPNavBarMenuLink,
-.VPNavBarMenuGroup .text {
-	border-radius: var(--sw-radius-sm);
-}
-
+/* Nav links only shift colour on hover: no fill and no underline. */
 .VPNavBarMenuLink:hover,
-.VPNavBarMenuGroup:hover {
-	background-color: var(--vp-c-bg-soft);
-}
-
 .VPNavBarMenuLink.active {
 	color: var(--vp-c-brand-1);
 }

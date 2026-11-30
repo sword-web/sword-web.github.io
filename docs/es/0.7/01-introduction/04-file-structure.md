@@ -5,7 +5,7 @@ description: "Sword sugiere una estructura de desarrollo basada en módulos."
 
 # Estructura de archivos
 
-Como se mencionó en la introducción, sword sugiere una estructura de desarrollo basada en módulos.
+Como se mencionó en la introducción, Sword sugiere una estructura de desarrollo basada en módulos.
 
 Un módulo es una unidad de organización que agrupa código relacionado, como controladores, servicios, repositorios, entidades e incluso sub módulos. Esto permite mantener una separación clara de responsabilidades y facilita la escalabilidad del proyecto.
 

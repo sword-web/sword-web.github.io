@@ -39,7 +39,7 @@ fn name() -> &'static str {
 
 #### Registro de componentes
 
-Registra estructuras inyectables que el contenedor construye automáticamente. [Ver más](./dependency-injection.md)
+Registra estructuras inyectables que el contenedor construye automáticamente. [Ver más](./dependency-injection)
 
 ```rust
 fn register_components(components: &ComponentRegistry)
@@ -61,7 +61,7 @@ fn register_components(components: &ComponentRegistry) {
 
 #### Registro de proveedores
 
-Registra estructuras inyectables con construcción manual, normalmente conexiones o clientes externos. Es asíncrono porque suele abrir conexiones. [Ver más](./dependency-injection.md)
+Registra estructuras inyectables con construcción manual, normalmente conexiones o clientes externos. Es asíncrono porque suele abrir conexiones. [Ver más](./dependency-injection)
 
 ```rust
 async fn register_providers(config: &Config, providers: &ProviderRegistry)
@@ -130,7 +130,7 @@ async fn register_providers(config: &Config, providers: &ProviderRegistry) {
 }
 ```
 
-En este caso se utiliza `expect` porque la configuración del plugin se espera obligatoriamente. [Ver más en la sección de 'Configuración'](./configuration.md#configuracion-opcional)
+En este caso se utiliza `expect` porque la configuración del plugin se espera obligatoriamente. [Ver más en la sección de 'Configuración'](./configuration#configuracion-opcional)
 
 ## Distribución
 

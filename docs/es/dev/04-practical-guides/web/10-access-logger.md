@@ -29,14 +29,14 @@ log-query = false
 
 ## Niveles
 
-- `info` registra cada solicitud en `INFO` sin importar el status.
+- `info` registra cada solicitud en `info` sin importar el status.
 - `auto` elige el nivel según el status de la respuesta.
 
 | Status        | Nivel   |
 | ------------- | ------- |
-| `2xx` / `3xx` | `INFO`  |
-| `4xx`         | `WARN`  |
-| `5xx`         | `ERROR` |
+| `2xx` / `3xx` | `info`  |
+| `4xx`         | `warn`  |
+| `5xx`         | `error` |
 
 ## Campos del log
 

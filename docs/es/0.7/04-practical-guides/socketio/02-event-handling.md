@@ -111,7 +111,7 @@ pub fn protocol_version(&self) -> ProtocolVersion
 
 **Cuándo usarlo**
 
-- Diagnostico y compatibilidad de clientes.
+- Diagnóstico y compatibilidad de clientes.
 
 ---
 
@@ -137,7 +137,7 @@ pub fn transport_type(&self) -> TransportType
 pub fn try_data<T: DeserializeOwned>(&self) -> Result<T, SocketError>
 ```
 
-**Parametros**
+**Parámetros**
 
 - `T` es el tipo de datos esperado. Debe implementar `DeserializeOwned`.
 
@@ -205,7 +205,7 @@ pub fn has_data(&self) -> bool
 pub fn query<T: DeserializeOwned>(&self) -> Result<Option<T>, SocketError>
 ```
 
-**Parametros**
+**Parámetros**
 
 - `T` es el tipo de datos esperado. Debe implementar `DeserializeOwned`.
 
@@ -229,7 +229,7 @@ where
     T: Serialize + ?Sized
 ```
 
-**Parametros**
+**Parámetros**
 
 - `event` es el nombre del evento a emitir.
 - `data` es el payload serializable a enviar.
@@ -255,7 +255,7 @@ pub fn emit_with_ack<T: ?Sized + Serialize, V>(
 ) -> Result<AckStream<V>, SocketError>
 ```
 
-**Parametros**
+**Parámetros**
 
 - `event` es el nombre del evento a emitir.
 - `data` es el payload serializable a enviar.
@@ -394,7 +394,7 @@ where
     D: Serialize + ?Sized
 ```
 
-**Parametros**
+**Parámetros**
 
 - `data` es el payload serializable a enviar como respuesta al callback.
 

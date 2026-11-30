@@ -88,7 +88,7 @@ Application::builder()?
     .build()?;
 ```
 
-Un plugin también registra proveedores. El contenedor los trata igual que los de un módulo, y el orden de registro decide cuál prevalece. [Ver más](./plugins.md)
+Un plugin también registra proveedores. El contenedor los trata igual que los de un módulo, y el orden de registro decide cuál prevalece. [Ver más](./plugins)
 
 ## Componentes
 

@@ -12,7 +12,7 @@ Por otro lado, el CLI `sword-cli` está en desarrollo y no se recomienda su uso 
 
 ## Crear un proyecto
 
-Sword 0.7 todavía no está publicado en crates.io, así que esta documentación depende de la rama `main` del repositorio. Cuando salga la 0.7.0, reemplaza la dependencia git por la versión publicada. El framework necesita un archivo de configuración: `Application::builder()` busca `config/config.toml` y falla si no existe.
+Esta versión es la documentación de desarrollo, puedes utilizarla directamente desde el enlace y rama del repositorio en GitHub. El framework necesita un archivo de configuración: `Application::builder()` busca `config/config.toml` y falla si no existe.
 
 ```bash
 cargo new hello-sword

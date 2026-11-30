@@ -434,6 +434,7 @@ export default defineConfig({
 				notFound: { link: "/en/0.7/" },
 				nav: [
 					{ text: "Home", link: "/en/0.7/" },
+					{ text: "Changelog", link: "/en/changelog" },
 					{
 						text: "Examples",
 						link: "https://github.com/sword-web/sword/tree/main/examples",
@@ -455,6 +456,7 @@ export default defineConfig({
 				notFound: { link: "/es/0.7/" },
 				nav: [
 					{ text: "Inicio", link: "/es/0.7/" },
+					{ text: "Novedades", link: "/es/changelog" },
 					{
 						text: "Ejemplos",
 						link: "https://github.com/sword-web/sword/tree/main/examples",

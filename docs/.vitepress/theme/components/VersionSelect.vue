@@ -20,9 +20,12 @@ const router = useRouter()
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
 
+const stable = versions[0].value
+
 const current = computed(() => {
 	const segments = route.path.split("/").filter(Boolean)
-	return segments[1] ?? "0.7"
+	const candidate = segments[1]?.replace(/\.html$/, "") ?? ""
+	return versions.some((version) => version.value === candidate) ? candidate : stable
 })
 
 const currentLocale = computed(() => (route.path.startsWith("/es/") ? "es" : "en"))

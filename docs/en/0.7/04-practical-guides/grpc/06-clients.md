@@ -67,6 +67,8 @@ The channel is built with `Channel::from_config` and registered as a provider:
 use sword::grpc::*;
 use sword::prelude::*;
 
+use crate::users::proto::*;
+
 pub struct UsersModule;
 
 impl Module for UsersModule {
@@ -89,6 +91,8 @@ The client is injected into any component:
 use std::sync::Arc;
 
 use sword::grpc::*;
+
+use crate::users::proto::*;
 
 #[injectable]
 pub struct UsersService {

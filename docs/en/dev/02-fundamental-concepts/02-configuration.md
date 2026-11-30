@@ -257,7 +257,7 @@ pub struct CacheService {
 }
 ```
 
-Optional sections are common in plugins and in integrations the application may not use. [Learn more](./plugins.md)
+Optional sections are common in plugins and in integrations the application may not use. [Learn more](./plugins)
 
 ## Validation
 

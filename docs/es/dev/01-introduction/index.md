@@ -18,7 +18,7 @@ keywords:
 
 # Introducción
 
-Sword es un framework estructurado y opinionado que permite construir aplicaciones del lado del servidor mediante diferentes transportes o protocolos. La idea es brindar una base de abstracción común para aplicaciones, es decir, proveer un sistema agnostico al transporte para construir aplicaciones escalables y bajo patrones de desarrollo unificados.
+Sword es un framework estructurado y opinionado que permite construir aplicaciones del lado del servidor mediante diferentes transportes o protocolos. La idea es brindar una base de abstracción común para aplicaciones, es decir, proveer un sistema agnóstico al transporte para construir aplicaciones escalables y bajo patrones de desarrollo unificados.
 
 ### Motivación
 

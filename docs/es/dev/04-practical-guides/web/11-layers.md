@@ -1,6 +1,6 @@
 ---
 title: "Layers de Tower"
-description: "Compresión, CORS, archivos estáticos, seguridad y límites de request en el motor web."
+description: "Compresión, CORS, archivos estáticos, seguridad y límites de request en el engine web."
 outline: [2, 3]
 keywords:
   [
@@ -19,7 +19,7 @@ keywords:
 
 # Layers de Tower
 
-Las layers de Tower procesan las requests y respuestas del motor web. Sword incluye layers para compresión, CORS, archivos estáticos, seguridad, límites de request y logging. Algunas se habilitan con features `web-*` y otras se configuran desde TOML.
+Las layers de Tower procesan las requests y respuestas del engine web. Sword incluye layers para compresión, CORS, archivos estáticos, seguridad, límites de request y logging. Algunas se habilitan con features `web-*` y otras se configuran desde TOML.
 
 ## Compresión
 
@@ -85,7 +85,7 @@ Helmet agrega headers de seguridad a las respuestas. Se habilita con la feature 
 
 ```toml
 [dependencies]
-sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web-helmet"] }
+sword = { git = "https://github.com/sword-web/sword", branch = "main", features = ["web", "web-helmet"] }
 ```
 
 ```rust
@@ -116,7 +116,7 @@ request-timeout = { enabled = true, timeout = "30s" }
 
 Las cookies se leen en cada request. El logger de acceso registra cada request y el request ID asigna un identificador para correlacionar los logs.
 
-El logger se configura en `[web.logger]`. [Ver access logger](./access-logger)
+El logger se configura en `[web.logger]`. [Ver access logger](/es/dev/practical-guides/web/access-logger)
 
 ## Layers personalizadas
 
@@ -135,4 +135,4 @@ let app = Application::builder()?
     .with_router(|router| router.layer(cors_layer));
 ```
 
-Estas layers envuelven al resto del motor, así que pueden modificar cualquier request o respuesta.
+Estas layers envuelven al resto del engine, así que pueden modificar cualquier request o respuesta.
