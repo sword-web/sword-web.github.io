@@ -27,6 +27,11 @@ const sidebarTree: PageNode[] = [
 				path: "introduction/application-types",
 			},
 			{ key: "file-structure", path: "introduction/file-structure" },
+			{
+				key: "sword-cli",
+				path: "introduction/sword-cli",
+				versions: ["0.7", "dev"],
+			},
 		],
 	},
 	{
@@ -228,7 +233,6 @@ const sidebarTree: PageNode[] = [
 				versions: ["0.6"],
 			},
 			{ key: "hot-reload", path: "complements/hot-reload" },
-			{ key: "sword-cli", path: "complements/sword-cli" },
 		],
 	},
 ]
@@ -376,10 +380,7 @@ function buildSidebar(locale: Locale, version: string): DefaultTheme.SidebarItem
 
 function versionSidebars(locale: Locale): DefaultTheme.Sidebar {
 	return Object.fromEntries(
-		versions.map((version) => [
-			`/${locale}/${version}/`,
-			buildSidebar(locale, version),
-		]),
+		versions.map((version) => [`/${locale}/${version}/`, buildSidebar(locale, version)]),
 	)
 }
 
@@ -412,8 +413,7 @@ export default defineConfig({
 	},
 	transformPageData(pageData) {
 		const isDev =
-			pageData.relativePath.startsWith("en/dev/") ||
-			pageData.relativePath.startsWith("es/dev/")
+			pageData.relativePath.startsWith("en/dev/") || pageData.relativePath.startsWith("es/dev/")
 
 		if (!isDev) return
 

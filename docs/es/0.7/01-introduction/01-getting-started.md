@@ -1,16 +1,39 @@
 ---
 title: "Iniciando"
-description: "Crea un proyecto de Sword desde cero o ejecuta los ejemplos del repositorio."
+description: "Crea un proyecto de Sword con el CLI, desde cero o ejecutando los ejemplos del repositorio."
 outline: [2, 3]
 ---
 
 # Iniciando con Sword
 
-Puedes empezar desde un crate vacío o ejecutar los ejemplos del repositorio de GitHub. Cada ejemplo está diseñado para mostrar una parte concreta del framework y ayudarte a entender cómo funciona.
+Puedes crear un proyecto con el CLI `sword`, empezar desde un crate vacío o ejecutar los ejemplos del repositorio de GitHub. Cada ejemplo está diseñado para mostrar una parte concreta del framework y ayudarte a entender cómo funciona.
 
-Por otro lado, el CLI `sword-cli` está en desarrollo y no se recomienda su uso para iniciar proyectos en este momento.
+## Crear un proyecto con el CLI
 
-## Crear un proyecto
+El CLI crea el proyecto, la configuración, el módulo shared y, cuando el tipo de aplicación lo usa, el sistema base de errores. Instálalo desde el repositorio:
+
+```bash
+cargo install --git https://github.com/sword-web/sword sword-cli
+```
+
+Después crea un proyecto web:
+
+```bash
+sword new hello-sword
+cd hello-sword
+cargo run
+```
+
+El comando pregunta el tipo de aplicación y la estructura. Para otro tipo o una estructura con módulo, pasa las opciones:
+
+```bash
+sword new hello-sword --kind grpc
+sword new hello-sword --module users
+```
+
+El proyecto generado depende de la versión de Sword que trae el CLI. Consulta [Sword CLI](/es/0.7/introduction/sword-cli) para ver todos los comandos.
+
+## Crear un proyecto a mano
 
 Sword está publicado en crates.io, así que puedes empezar desde un crate vacío sin clonar el repositorio. El framework necesita un archivo de configuración: `Application::builder()` busca `config/config.toml` y falla si no existe.
 

@@ -1,16 +1,39 @@
 ---
 title: "Getting Started"
-description: "Create a Sword project from scratch or run the examples in the repository."
+description: "Create a Sword project with the CLI, from scratch, or run the examples in the repository."
 outline: [2, 3]
 ---
 
 # Getting Started with Sword
 
-You can start from an empty crate or run the examples in the GitHub repository. Each example is designed to show a specific part of the framework and help you understand how it works.
+You can create a project with the `sword` CLI, start from an empty crate, or run the examples in the GitHub repository. Each example is designed to show a specific part of the framework and help you understand how it works.
 
-The `sword-cli` command line tool is still in development, so it is not recommended for starting a project right now.
+## Create a project with the CLI
 
-## Create a project
+The CLI creates the project, the configuration, the shared module and, where the application type uses it, the base error system. Install it from the repository:
+
+```bash
+cargo install --git https://github.com/sword-web/sword sword-cli
+```
+
+Then create a web project:
+
+```bash
+sword new hello-sword
+cd hello-sword
+cargo run
+```
+
+The command asks for the application type and the layout. For another type or a module layout, pass the options:
+
+```bash
+sword new hello-sword --kind grpc
+sword new hello-sword --module users
+```
+
+The generated project depends on the Sword version the CLI ships with. If you want to test unreleased changes from `main`, use the manual path below. See [Sword CLI](/en/dev/introduction/sword-cli) for the full command set.
+
+## Create a project by hand
 
 This version is the development documentation. You can use it directly from the repository link and branch on GitHub. The framework needs a configuration file: `Application::builder()` looks for `config/config.toml` and fails if it is missing.
 
